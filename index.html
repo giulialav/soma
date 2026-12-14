@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="dist/output.css">
-  <script src="js/menu.js" defer></script>
+<script src="js/menu.js" defer></script>
 </head>
 <body>
   <!--
@@ -188,7 +188,7 @@
     <!--
       Pacchetti IA — Figma: immagine 443:905 + testi "Pacchetti IA" 439:859 (desktop), "Pacchetti IA" 452:864 (mobile).
     -->
-    <section class="pb-14 lg:pt-[172px] lg:pb-[136.5px]" aria-labelledby="pacchetti-titolo">
+    <section class="pb-14 lg:pt-[172px] lg:pb-[80px]" aria-labelledby="pacchetti-titolo">
       <img src="assets/img/home/pacchetti-ia-libreria.jpg" width="1536" height="1024" loading="lazy" decoding="async"
            alt="Braccio robotico SOMA che prende un libro da una libreria"
            class="h-[320px] w-full object-cover lg:mx-auto lg:aspect-[1565/573] lg:h-auto lg:w-[min(100%-32px,1565px)] lg:rounded-[30px] lg:object-[50%_34.5%]">
@@ -204,6 +204,136 @@
         </p>
       </div>
     </section>
+   <section class="mt-12 lg:mt-16" aria-label="Galleria pacchetti IA">
+
+   <section class="mx-auto max-w-[1565px] lg:px-4" aria-label="Galleria pacchetti IA" data-carousel>
+
+            <!-- CAROSELLO FOTO -->
+  <div class="relative">
+
+    <div class="carousel carousel-center w-full gap-3 px-[12.5%] lg:gap-4 lg:px-0" data-carousel-track>
+      <div class="carousel-item w-[75%] lg:w-full">
+        <img src="assets/img/home/galleria-cucina.jpg"
+             alt="Il robot SOMA aiuta in cucina con le erbe aromatiche"
+             class="aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-[1565/575]">
+      </div>
+      <div class="carousel-item w-[75%] lg:w-full">
+        <img src="assets/img/home/galleria-giardino.jpeg"
+             alt="Il robot SOMA aiuta in giardino"
+             class="aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-[1565/575]">
+      </div>
+      <div class="carousel-item w-[75%] lg:w-full">
+        <img src="assets/img/home/galleria-organizzazione.jpeg"
+             alt="Il robot SOMA aiuta a organizzare la casa"
+             class="aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-[1565/575]">
+      </div>
+    </div>
+
+    <button type="button" data-carousel-prev aria-label="Foto precedente"
+            class="btn btn-circle absolute left-14 top-1/2 hidden -translate-y-1/2 border-0 bg-base-100/90 lg:flex">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button type="button" data-carousel-next aria-label="Foto successiva"
+            class="btn btn-circle absolute right-14 top-1/2 hidden -translate-y-1/2 border-0 bg-base-100/90 lg:flex">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+  </div>
+
+  <div class="mt-6 flex justify-center gap-2 lg:mt-10">
+    <button type="button" data-carousel-dot aria-label="Vai alla foto 1" class="size-2.5 rounded-full bg-primary"></button>
+    <button type="button" data-carousel-dot aria-label="Vai alla foto 2" class="size-2.5 rounded-full bg-secondary"></button>
+    <button type="button" data-carousel-dot aria-label="Vai alla foto 3" class="size-2.5 rounded-full bg-secondary"></button>
+  </div>
+
+<!-- Recensioni -->
+<section class="mx-auto mt-16 max-w-[1565px] lg:mt-24 lg:px-4" aria-labelledby="recensioni-titolo"
+         data-carousel data-carousel-start="1" data-carousel-fade>
+
+  <h2 id="recensioni-titolo" class="px-6 font-display text-2xl font-bold lg:px-6 lg:text-3xl">Dicono di noi</h2>
+
+  <div class="relative mt-6 lg:mt-10">
+
+    <div class="carousel carousel-center w-full gap-3 px-[7.5%] lg:gap-4 lg:px-[21.5%]" data-carousel-track>
+
+      <div class="carousel-item w-[85%] opacity-50 lg:w-[57%]">
+        <article class="card h-full w-full border border-secondary/40 bg-white shadow-sm">
+          <div class="card-body p-6">
+            <p class="tracking-widest" aria-label="Valutazione: 5 stelle su 5"><span aria-hidden="true">★★★★★</span></p>
+            <blockquote class="mb-4 mt-3 text-[15px] leading-relaxed text-notte/80">
+              Presa delicata e precisa. L'assistenza mi ha risposto subito quando ho avuto un dubbio.
+            </blockquote>
+            <div class="mt-auto flex items-center gap-3 border-t border-secondary/40 pt-4">
+              <span class="flex size-10 items-center justify-center rounded-full bg-ghiaccio font-display text-sm font-bold" aria-hidden="true">GP</span>
+              <div>
+                <p class="font-display text-sm font-bold">Giorgio P.</p>
+                <p class="text-xs text-notte/70">Acquisto verificato</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="carousel-item w-[85%] lg:w-[57%]">
+        <article class="card h-full w-full border border-secondary/40 bg-white shadow-md">
+          <div class="card-body p-6">
+            <p class="tracking-widest" aria-label="Valutazione: 5 stelle su 5"><span aria-hidden="true">★★★★★</span></p>
+            <blockquote class="mb-4 mt-3 text-[15px] leading-relaxed text-notte/80">
+              Facile da montare e da staccare. Con il pacchetto cucina mi aiuta ogni giorno senza complicazioni.
+            </blockquote>
+            <div class="mt-auto flex items-center gap-3 border-t border-secondary/40 pt-4">
+              <span class="flex size-10 items-center justify-center rounded-full bg-ghiaccio font-display text-sm font-bold" aria-hidden="true">MB</span>
+              <div>
+                <p class="font-display text-sm font-bold">Marta B.</p>
+                <p class="text-xs text-notte/70">Acquisto verificato</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="carousel-item w-[85%] opacity-50 lg:w-[57%]">
+        <article class="card h-full w-full border border-secondary/40 bg-white shadow-sm">
+          <div class="card-body p-6">
+            <p class="tracking-widest" aria-label="Valutazione: 5 stelle su 5"><span aria-hidden="true">★★★★★</span></p>
+            <blockquote class="mb-4 mt-3 text-[15px] leading-relaxed text-notte/80">
+              Mi hanno fatto controllare la compatibilità prima di sbagliare acquisto. Tutto chiaro e semplice.
+            </blockquote>
+            <div class="mt-auto flex items-center gap-3 border-t border-secondary/40 pt-4">
+              <span class="flex size-10 items-center justify-center rounded-full bg-ghiaccio font-display text-sm font-bold" aria-hidden="true">LR</span>
+              <div>
+                <p class="font-display text-sm font-bold">Luca R.</p>
+                <p class="text-xs text-notte/70">Acquisto verificato</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+
+    <button type="button" data-carousel-prev aria-label="Recensione precedente"
+            class="btn btn-circle btn-sm absolute left-2 top-1/2 -translate-y-1/2 border-0 bg-base-100/90 lg:btn-md lg:left-14">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button type="button" data-carousel-next aria-label="Recensione successiva"
+            class="btn btn-circle btn-sm absolute right-2 top-1/2 -translate-y-1/2 border-0 bg-base-100/90 lg:btn-md lg:right-14">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+  </div>
+</section>
+</section>
   </main>
 
   <footer class="px-4 pb-10">
@@ -238,5 +368,6 @@
     <p class="mt-8 border-t border-secondary pt-4 text-xs">© 2050 SOMA · A smart-limb project</p>
   </div>
 </footer>
+<script type="module" src="js/carousel.js"></script>
 </body>
 </html>
