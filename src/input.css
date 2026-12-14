@@ -1,2 +1,36 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+@plugin "daisyui/theme" {
+  name: "soma";
+  default: true;
+  color-scheme: light;
+
+  --color-base-100: #F5F8FB;
+  --color-base-200: #E7EFF7;
+  --color-base-300: #D4EEF8;
+  --color-base-content: #14376B;
+
+  --color-primary: #14376B;
+  --color-primary-content: #F5F8FB;
+
+  --color-secondary: #9CC8E6;
+  --color-secondary-content: #14376B;
+
+  --radius-box: 1rem;
+  --radius-field: 0.5rem;
+}
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-base-100 text-base-content font-sans;
+  }
+  h1, h2, h3 {
+    @apply font-display font-bold;
+  }
+}
