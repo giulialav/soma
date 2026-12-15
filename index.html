@@ -15,7 +15,7 @@
     Header — Figma: "Header" 439:1136 (desktop), header glass del frame 452:786 (mobile).
     Desktop: barra 1565×50, raggio 15, fondo Porcellana. Mobile: vetro 370×56, raggio 16.
   -->
-  <header class="absolute inset-x-0 top-0 z-30 pt-4 lg:pt-10">
+  <header class="fixed inset-x-0 top-0 z-30 pt-4 lg:pt-10">
     <nav aria-label="Navigazione principale" class="soma-shell soma-glass relative rounded-2xl lg:rounded-[15px] lg:border-0 lg:bg-porcellana lg:backdrop-blur-none">
       <div class="flex h-14 items-center justify-between pl-5 pr-[21px] lg:h-[50px] lg:px-[22px]">
         <a href="index.html" class="font-display text-[23px] leading-none font-bold lg:text-[21px]" aria-label="SOMA, vai alla Home">SOMA</a>
@@ -73,7 +73,7 @@
     <!--
       Hero — Figma: "Hero" 478:823 + "Hero · sfondo sfumato" 478:822 (desktop), "Hero" 452:787 (mobile).
     -->
-    <section class="soma-hero soma-hero-bg relative overflow-hidden pt-[104px] pb-[72px] lg:pt-[215px] lg:pb-0" aria-labelledby="hero-titolo">
+    <section class="soma-hero soma-hero-bg relative overflow-hidden pt-[104px] pb-[72px] lg:pt-[215px] lg:pb-0" aria-labelledby="hero-titolo" data-hero-scroll>
       <div class="soma-container soma-hero-content relative z-10 text-center lg:text-left">
         <!-- Etichetta di pagina: presente solo nel mockup mobile -->
         <p class="soma-eyebrow mb-4 lg:hidden">Home</p>
@@ -93,7 +93,7 @@
 
       <!-- Mano robotica — Figma 478:831 "Hero · mano (PNG trasparente)", esportata a 2x (3414×1064) -->
       <figure class="soma-hero-media" aria-hidden="true">
-        <img src="assets/img/home/hero-mano.png" alt="" width="1707" height="532" fetchpriority="high">
+        <img src="assets/img/home/hero-mano.png" alt="" width="1707" height="532" fetchpriority="high" class="soma-hero-mano">
       </figure>
     </section>
 
@@ -444,5 +444,6 @@
   </div>
 </footer>
 <script type="module" src="js/carousel.js"></script>
+<script type="module" src="js/hero-scroll.js"></script>
 </body>
 </html>
