@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="soma">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOMA · About us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dist/output.css">
+<script src="js/menu.js" defer></script>
+</head>
+<body>
+  <!--
+    Header — Figma: "Header" 439:1136 (desktop), header glass del frame 452:786 (mobile).
+    Desktop: barra 1565×50, raggio 15, fondo Porcellana. Mobile: vetro 370×56, raggio 16.
+  -->
+  <header class="absolute inset-x-0 top-0 z-30 pt-4 lg:pt-10">
+    <nav aria-label="Navigazione principale" class="soma-shell soma-glass relative rounded-2xl lg:rounded-[15px] lg:border-0 lg:bg-porcellana lg:backdrop-blur-none">
+      <div class="flex h-14 items-center justify-between pl-5 pr-[21px] lg:h-[50px] lg:px-[22px]">
+        <a href="index.html" class="font-display text-[23px] leading-none font-bold lg:text-[21px]" aria-label="SOMA, vai alla Home">SOMA</a>
+
+        <!-- Menu desktop -->
+        <ul class="hidden items-center gap-9 text-[13px] text-notte/70 lg:flex">
+          <li><a href="catalogo.html" class="hover:text-notte">Catalogo</a></li>
+          <li><a href="come-funziona.html" class="hover:text-notte">Come funziona</a></li>
+          <li><a href="about.html" class="hover:text-notte">About us</a></li>
+          <li><a href="contatti.html" class="hover:text-notte">Contatti</a></li>
+          <li>
+            <a href="carrello.html" class="flex items-center gap-1 font-display font-bold text-notte">
+              <svg class="size-[17px]" viewBox="295 82 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M301 84L298 88V102C298 102.53 298.211 103.039 298.586 103.414C298.961 103.789 299.47 104 300 104H314C314.53 104 315.039 103.789 315.414 103.414C315.789 103.039 316 102.53 316 102V88L313 84H301Z"/>
+                <path d="M298 88H316"/>
+                <path d="M311 92C311 93.0609 310.579 94.0783 309.828 94.8284C309.078 95.5786 308.061 96 307 96C305.939 96 304.922 95.5786 304.172 94.8284C303.421 94.0783 303 93.0609 303 92"/>
+              </svg>
+              Carrello
+            </a>
+          </li>
+        </ul>
+
+        <!-- Azioni mobile: carrello con contatore e pulsante menu -->
+        <div class="flex items-center gap-[19px] lg:hidden">
+          <a href="carrello.html" class="relative block size-6" aria-label="Carrello, 0 articoli">
+            <svg class="size-6" viewBox="295 82 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M301 84L298 88V102C298 102.53 298.211 103.039 298.586 103.414C298.961 103.789 299.47 104 300 104H314C314.53 104 315.039 103.789 315.414 103.414C315.789 103.039 316 102.53 316 102V88L313 84H301Z"/>
+              <path d="M298 88H316"/>
+              <path d="M311 92C311 93.0609 310.579 94.0783 309.828 94.8284C309.078 95.5786 308.061 96 307 96C305.939 96 304.922 95.5786 304.172 94.8284C303.421 94.0783 303 93.0609 303 92"/>
+            </svg>
+            <span class="absolute -top-1.5 left-4 flex h-[15px] min-w-[17px] items-center justify-center rounded-full bg-notte px-1 text-[10px] leading-none font-bold text-white" aria-hidden="true">0</span>
+          </a>
+          <button type="button" class="flex size-[26px] items-center justify-center" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu" data-menu-toggle>
+            <svg class="size-[26px]" viewBox="343 79 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M347.333 86.583H364.666M347.333 91.9997H364.666M347.333 97.4163H364.666"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!--
+        Menu mobile aperto: NON presente nei mockup Figma. Versione minima con le stesse
+        voci del menu desktop, da sostituire quando il design sarà disponibile.
+      -->
+      <ul id="menu-mobile" class="space-y-1 border-t border-white/90 px-5 pt-2 pb-4 text-[15px] lg:hidden" hidden>
+        <li><a href="catalogo.html" class="block py-2">Catalogo</a></li>
+        <li><a href="come-funziona.html" class="block py-2">Come funziona</a></li>
+        <li><a href="about.html" class="block py-2">About us</a></li>
+        <li><a href="contatti.html" class="block py-2">Contatti</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-[1565px] px-5 pt-28 pb-12 lg:pt-36">
+  <section class="text-center">
+  <p class="text-left text-sm"><a href="index.html">Home</a> / About us</p>
+  <h1 class="mx-auto mt-10 max-w-3xl font-display text-5xl font-bold text-primary">
+    Persone che costruiscono componenti per le persone.
+  </h1>
+  <p class="mx-auto mt-6 max-w-xl">
+    Siamo un gruppo di sette designer con un'idea semplice:
+    la tecnologia deve adattarsi a chi la usa, non il contrario.
+  </p>
+  <img class="mt-16 w-full rounded-3xl object-cover" src = "img/asset_109.jpg" alt= "persone lavorano insieme a un tavolo">
+</section>
+<section class="mt-20"> 
+  <h2 class="text-3xl"> 
+    Come nasce un componente 
+  </h2> 
+  <p class="mt-2"> 
+    Quattro passi, dalla persona al pezzo che arriva a casa. 
+  </p> 
+  <div class="mt-8 grid gap-6 lg:grid-cols-4"> 
+    <div class="rounded-2xl bg-white p-6"> 
+      <span class="flex size-8 items-center justify-center rounded-full bg-primary text-sm text-primary-content">
+        1
+      </span>
+      <h3 class="mt-4">
+        Ascoltiamo
+      </h3>
+      <p class="text-sm">
+        Partiamo dalle esigenze di chi lo userà. 
+      </p> 
+    </div>
+    <div class="rounded-2xl bg-white p-6"> 
+      <span class="flex size-8 items-center justify-center rounded-full bg-primary text-sm text-primary-content">
+        2
+      </span>
+      <h3 class="mt-4">
+        Progettiamo
+      </h3>
+      <p class="text-sm">
+        Pezzi semplici, che si uniscono senza strumenti. 
+      </p> 
+    </div>
+    <div class="rounded-2xl bg-white p-6"> 
+      <span class="flex size-8 items-center justify-center rounded-full bg-primary text-sm text-primary-content">
+        3
+      </span>
+      <h3 class="mt-4">
+        Costruiamo
+      </h3>
+      <p class="text-sm">
+        Materiali leggeri e resistenti, testati a lungo. 
+      </p> 
+    </div>
+    <div class="rounded-2xl bg-white p-6"> 
+      <span class="flex size-8 items-center justify-center rounded-full bg-primary text-sm text-primary-content">
+        4
+      </span>
+      <h3 class="mt-4">
+        Verifichiamo
+      </h3>
+      <p class="text-sm">
+        Ogni pezzo è controllato prima di partire. 
+      </p> 
+    </div>
+  </div>
+</section>
+<section class="mt-20">
+  <h2 class="text-3xl">
+    Il team 
+  </h2>
+  <div class="mt-8 flex flex-wrap justify-center gap-6">
+    <div class="team-card w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
+      <img class="w-full rounded-xl" src="img/asset_110.jpg" alt="Giulia La Verde">
+      <h3 class="mt-3">
+        Giulia La Verde
+      </h3>
+      <p class="text-xs font-bold">
+        Direttrice dei Progetti Biosintetici
+      </p>
+      <p class="mt-2 text-xs">
+        Ha guidato il progetto e, con le sue intelligenze artificiali, consumato tutta l'acqua del mondo.
+      </p>
+    </div>
+
+    <div class="team-card w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
+      <img class="w-full rounded-xl" src="img/asset_111.jpg" alt="Marta Fumagalli">
+      <h3 class="mt-3">
+        Marta Fumagalli
+      </h3>
+      <p class="text-xs font-bold">
+        Narratrice delle Tecnologie Sintetiche
+      </p>
+      <p class="mt-2 text-xs">
+        Ha scritto tutti i testi del sito, compresi quelli che nessuno leggerà mai.
+      </p>
+    </div>
+
+    <div class="team-card w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
+      <img class="w-full rounded-xl" src="img/asset_112.jpg" alt="Martina Lombardi">
+      <h3 class="mt-3">
+        Martina Lombardi
+      </h3>
+      <p class="text-xs font-bold">
+        Coordinatrice dell'Integrazione Biotech
+      </p>
+      <p class="mt-2 text-xs">
+        Ha tenuto insieme i team e, quando serviva, anche i nervi del gruppo.
+      </p>
+    </div>
+
+    <div class="team-card w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
+      <img class="w-full rounded-xl" src="img/asset_113.jpg" alt="Matteo Patruno">
+      <h3 class="mt-3">
+        Matteo Patruno
+      </h3>
+      <p class="text-xs font-bold">
+        Informatico dei Sistemi Bionici
+      </p>
+      <p class="mt-2 text-xs">
+        Il suo sguardo racconta notti di debug: ricerca sul campo, assicura lui.
+      </p>
+    </div>
+
+    <div class="team-card w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
+      <img class="w-full rounded-xl" src="img/asset_114.jpg" alt="Martina Lingria">
+      <h3 class="mt-3">
+        Martina Lingria
+      </h3>
+      <p class="text-xs font-bold">
+        Designer della Forma Bionica
+      </p>
+      <p class="mt-2 text-xs">
+        Ha progettato componenti così belli che nessuno vuole più quelli naturali.
+      </p> 
+    </div>
+
+     <div class="team-card w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
+      <img class="w-full rounded-xl" src="img/asset_115.jpg" alt="Chiara Drago">
+      <h3 class="mt-3">
+        Chiara Drago
+      </h3>
+      <p class="text-xs font-bold">
+        Analista dei Bisogni Umani Aumentati
+      </p>
+      <p class="mt-2 text-xs">
+        Ha analizzato ogni esigenza degli utenti, ma sul proprio sonno la ricerca è ancora in corso.
+      </p> 
+    </div>
+
+    <div class="team-card w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
+      <img class="w-full rounded-xl" src="img/asset_116.jpg" alt="Melissa Bellapianta">
+      <h3 class="mt-3">
+        Melissa Bellapianta
+      </h3>
+      <p class="text-xs font-bold">
+        Coordinatrice Benessere e Assistenza Cibernetica
+      </p>
+      <p class="mt-2 text-xs">
+        Tiene in forma il team al mattino e risponde ai clienti il pomeriggio.
+      </p> 
+    </div>
+  </div>
+</section>
+<section class="mt-20">
+  <h2 class="text-3xl">Il nostro percorso</h2>
+  <p class="mt-2">Le tappe che ci hanno portato a SOMA.</p>
+
+  <ol class="relative mt-12 grid gap-8 text-center lg:grid-cols-4">
+    <span class="absolute left-[12.5%] right-[12.5%] top-[54px] hidden h-px bg-secondary lg:block"></span>
+
+    <li class="relative">
+      <p class="font-display text-3xl font-bold">2046</p>
+      <span class="mx-auto mt-3 block size-4 rounded-full border-2 border-primary bg-base-100"></span>
+      <h3 class="mt-3">L'idea</h3>
+      <p class="text-sm">Nasce il primo prototipo di mano.</p>
+    </li>
+    <li class="relative">
+      <p class="font-display text-3xl font-bold">2047</p>
+      <span class="mx-auto mt-3 block size-4 rounded-full border-2 border-primary bg-base-100"></span>
+      <h3 class="mt-3">I primi pezzi</h3>
+      <p class="text-sm">Si aggiungono testa, occhi e bocca.</p>
+    </li>
+    <li class="relative">
+      <p class="font-display text-3xl font-bold">2049</p>
+      <span class="mx-auto mt-3 block size-4 rounded-full border-2 border-primary bg-base-100"></span>
+      <h3 class="mt-3">I pacchetti IA</h3>
+      <p class="text-sm">I componenti imparano nuovi compiti.</p>
+    </li>
+    <li class="relative">
+      <p class="font-display text-3xl font-bold">2050</p>
+      <span class="mx-auto mt-3 block size-4 rounded-full border-2 border-primary bg-primary"></span>
+      <h3 class="mt-3">SOMA oggi</h3>
+      <p class="text-sm">Lo store aperto a tutti, con assistenza.</p>
+    </li>
+  </ol>
+</section>
+
+  </main>
+
+  <div class="mt-20 bg-linear-to-b from-base-100 to-base-300 lg:mt-32">
+
+  <section class="mx-auto flex max-w-[1565px] flex-col gap-6 px-6 pt-12 pb-8 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:pt-10" aria-labelledby="cta-titolo">
+    <div class="lg:max-w-[560px]">
+      <h2 id="cta-titolo" class="text-2xl lg:text-xl">
+        <span class="lg:hidden">Pronto a iniziare?</span>
+        <span class="hidden lg:inline">Non sai da dove iniziare?</span>
+      </h2>
+      <p class="mt-3 text-notte/70 lg:mt-2 lg:text-sm">
+        <span class="lg:hidden">Scegli il tuo primo componente dal catalogo o parla con una persona.</span>
+        <span class="hidden lg:inline">Ti spieghiamo come funziona SOMA, passo dopo passo. Puoi chiedere al chatbot o parlare con una persona.</span>
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3 lg:flex-row">
+      <a href="catalogo.html" class="btn btn-primary w-full lg:hidden">Vai al catalogo</a>
+      <a href="come-funziona.html" class="btn btn-primary hidden lg:inline-flex">Leggi la guida</a>
+
+      <a href="contatti.html" class="btn btn-outline btn-primary w-full bg-white hover:bg-primary hover:text-primary-content lg:hidden">Parla con una persona</a>
+      <a href="contatti.html" class="btn btn-outline btn-primary hidden bg-white hover:bg-primary hover:text-primary-content lg:inline-flex">Parla con un operatore</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="px-4 pb-10">
+  <div class="mx-auto max-w-[1565px] rounded-2xl bg-base-100 px-5 py-8">
+    <div class="grid gap-8 lg:grid-cols-4">
+      <div>
+        <p class="font-display text-xl font-bold">SOMA</p>
+        <p class="mt-3 text-sm">Componenti robotici intelligenti per la vita di ogni giorno.</p>
+      </div>
+      <div>
+        <h2 class="font-bold">Menù</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="catalogo.html">Catalogo</a></li>
+          <li><a href="come-funziona.html">Come funziona</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contatti.html">Contatti e FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-bold">Contatti</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li>info@soma.it</li>
+          <li>+39 000 000 0000</li>
+          <li>Via Esempio 00, Milano</li>
+          <li>Lun–Ven · 9:00–18:00</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-bold">Seguici</h2>
+      </div>
+    </div>
+    <p class="mt-8 border-t border-secondary pt-4 text-xs">© 2050 SOMA · A smart-limb project</p>
+  </div>
+</footer>
+</body>
+</html>
