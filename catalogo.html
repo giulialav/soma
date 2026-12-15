@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="soma">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogo · SOMA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dist/output.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/catalogo.js" defer></script>
+</head>
+<body class="relative">
+  <!-- Sfondo sfumato in alto — asset_012 (1920×782) -->
+  <div class="soma-catalogo-bg" aria-hidden="true"></div>
+
+  <!-- Header — uguale alla Home, con "Catalogo" come pagina attiva -->
+  <header class="absolute inset-x-0 top-0 z-30 pt-4 lg:pt-10">
+    <nav aria-label="Navigazione principale" class="soma-shell soma-glass relative rounded-2xl lg:rounded-[15px] lg:border-0 lg:bg-porcellana lg:backdrop-blur-none">
+      <div class="flex h-14 items-center justify-between pl-5 pr-[21px] lg:h-[50px] lg:px-[22px]">
+        <a href="index.html" class="font-display text-[23px] leading-none font-bold lg:text-[21px]" aria-label="SOMA, vai alla Home">SOMA</a>
+
+        <!-- Menu desktop -->
+        <ul class="hidden items-center gap-9 text-[13px] text-notte/70 lg:flex">
+          <li><a href="catalogo.html" class="font-display font-bold text-notte" aria-current="page">Catalogo</a></li>
+          <li><a href="come-funziona.html" class="hover:text-notte">Come funziona</a></li>
+          <li><a href="about.html" class="hover:text-notte">About us</a></li>
+          <li><a href="contatti.html" class="hover:text-notte">Contatti</a></li>
+          <li>
+            <a href="carrello.html" class="flex items-center gap-1 font-display font-bold text-notte">
+              <svg class="size-[17px]" viewBox="295 82 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M301 84L298 88V102C298 102.53 298.211 103.039 298.586 103.414C298.961 103.789 299.47 104 300 104H314C314.53 104 315.039 103.789 315.414 103.414C315.789 103.039 316 102.53 316 102V88L313 84H301Z"/>
+                <path d="M298 88H316"/>
+                <path d="M311 92C311 93.0609 310.579 94.0783 309.828 94.8284C309.078 95.5786 308.061 96 307 96C305.939 96 304.922 95.5786 304.172 94.8284C303.421 94.0783 303 93.0609 303 92"/>
+              </svg>
+              Carrello
+            </a>
+          </li>
+        </ul>
+
+        <!-- Azioni mobile: carrello con contatore e pulsante menu -->
+        <div class="flex items-center gap-[19px] lg:hidden">
+          <a href="carrello.html" class="relative block size-6" aria-label="Carrello, 0 articoli">
+            <svg class="size-6" viewBox="295 82 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M301 84L298 88V102C298 102.53 298.211 103.039 298.586 103.414C298.961 103.789 299.47 104 300 104H314C314.53 104 315.039 103.789 315.414 103.414C315.789 103.039 316 102.53 316 102V88L313 84H301Z"/>
+              <path d="M298 88H316"/>
+              <path d="M311 92C311 93.0609 310.579 94.0783 309.828 94.8284C309.078 95.5786 308.061 96 307 96C305.939 96 304.922 95.5786 304.172 94.8284C303.421 94.0783 303 93.0609 303 92"/>
+            </svg>
+            <span class="absolute -top-1.5 left-4 flex h-[15px] min-w-[17px] items-center justify-center rounded-full bg-notte px-1 text-[10px] leading-none font-bold text-white" aria-hidden="true">0</span>
+          </a>
+          <button type="button" class="flex size-[26px] items-center justify-center" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu" data-menu-toggle>
+            <svg class="size-[26px]" viewBox="343 79 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M347.333 86.583H364.666M347.333 91.9997H364.666M347.333 97.4163H364.666"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu mobile aperto: NON presente nei mockup Figma (vedi HANDOFF_HOME.md §8) -->
+      <ul id="menu-mobile" class="space-y-1 border-t border-white/90 px-5 pt-2 pb-4 text-[15px] lg:hidden" hidden>
+        <li><a href="catalogo.html" class="block py-2 font-bold" aria-current="page">Catalogo</a></li>
+        <li><a href="come-funziona.html" class="block py-2">Come funziona</a></li>
+        <li><a href="about.html" class="block py-2">About us</a></li>
+        <li><a href="contatti.html" class="block py-2">Contatti</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="relative">
+    <!--
+      Hero del catalogo — mockup "Catalogo · Componenti" (1920 px):
+      breadcrumb y 126, titolo 52 px, immagine occhi + mano (asset_042) 856 px a destra.
+    -->
+    <section class="soma-shell relative pt-[96px] lg:pt-[118px]" aria-labelledby="catalogo-titolo">
+      <nav aria-label="Percorso" class="text-[11px] text-notte/80">
+        <ol class="flex gap-1">
+          <li><a href="index.html" class="hover:underline">Home</a> /</li>
+          <li><a href="catalogo.html" class="hover:underline">Catalogo</a> /</li>
+          <li aria-current="page" data-breadcrumb-current>Componenti</li>
+        </ol>
+      </nav>
+
+      <div class="relative">
+        <div class="relative z-10 lg:max-w-[560px]">
+          <h1 id="catalogo-titolo" class="mt-6 font-display text-[36px] leading-[42px] font-bold lg:mt-[38px] lg:text-[52px] lg:leading-[60px]">Catalogo SOMA</h1>
+          <p class="mt-3 text-[15px] leading-[21px] text-notte/80 lg:mt-[10px] lg:text-[16px] lg:leading-[20px]">
+            Scegli le parti robotiche intelligenti che servono a te, personalizzale e aggiungi un pacchetto IA. Non serve comprare un robot intero.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-[10px] lg:mt-[22px]">
+            <!-- La tab "Pacchetti pronti" non è ancora disegnata: il pulsante porta all'elenco dei tab -->
+            <a href="#categorie" class="soma-btn-sm soma-btn-sm-primary w-[161px]">Vedi i pacchetti pronti</a>
+            <a href="come-funziona.html" class="soma-btn-sm soma-btn-sm-outline w-[122px]">Come funziona</a>
+          </div>
+        </div>
+
+        <!-- Occhi e mano — asset_042 (1720×680, PNG trasparente) -->
+        <img src="assets/img/catalogo/asset_042.png" width="1720" height="680" alt="" fetchpriority="high"
+             class="pointer-events-none mt-6 w-full max-w-[600px] lg:absolute lg:-top-[103px] lg:right-0 lg:mt-0 lg:w-[min(856px,58%)] lg:max-w-none">
+      </div>
+    </section>
+
+    <!--
+      Catalogo: filtri a sinistra (351 px), prodotti a destra; spazio fra le colonne 81 px.
+    -->
+    <div class="soma-shell relative mt-10 pb-16 lg:mt-[92px] lg:pb-[68px] lg:grid lg:grid-cols-[minmax(260px,351px)_1fr] lg:gap-x-[clamp(32px,4.2vw,81px)]">
+
+      <!-- Su mobile i filtri si aprono con un pulsante (il mobile non è disegnato in Figma) -->
+      <button type="button" class="soma-btn-sm soma-btn-sm-outline mb-6 w-full lg:hidden" aria-expanded="false" aria-controls="filtri" data-filters-toggle>Mostra i filtri</button>
+
+      <!-- FILTRI -->
+      <aside id="filtri" class="hidden px-[3px] lg:block" aria-labelledby="filtri-titolo">
+        <div class="flex items-center justify-between">
+          <h2 id="filtri-titolo" class="text-[16px]">Filtri</h2>
+          <button type="button" class="text-[11px] text-notte/80 underline underline-offset-2" data-filters-reset>Azzera tutto</button>
+        </div>
+
+        <!-- Filtri attivi: generati da js/catalogo.js in base alle scelte -->
+        <ul class="mt-3 flex min-h-[24px] flex-wrap gap-2" aria-label="Filtri attivi" data-active-filters></ul>
+
+        <!-- Parte del corpo -->
+        <section class="mt-6 border-t border-ghiaccio pt-7" aria-labelledby="f-corpo">
+          <div class="flex items-center justify-between">
+            <h3 id="f-corpo" class="text-[12px]">Parte del corpo</h3>
+            <button type="button" class="text-[13px] leading-none" aria-expanded="true" aria-controls="f-corpo-lista" aria-label="Nascondi Parte del corpo" data-collapse>–</button>
+          </div>
+          <div id="f-corpo-lista" class="mt-4 grid grid-cols-2 gap-x-[11px] gap-y-[9px]">
+            <button type="button" class="soma-filter-box" aria-pressed="true" data-filter="Mani"><span>Mani</span><span>6</span></button>
+            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Orecchie"><span>Orecchie</span><span>2</span></button>
+            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Piedi"><span>Piedi</span><span>3</span></button>
+            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Occhi"><span>Occhi</span><span>5</span></button>
+            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Naso"><span>Naso</span><span>2</span></button>
+            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Bocca"><span>Bocca</span><span>4</span></button>
+          </div>
+        </section>
+
+        <!-- Funzione -->
+        <section class="mt-6 border-t border-ghiaccio pt-7" aria-labelledby="f-funzione">
+          <div class="flex items-center justify-between">
+            <h3 id="f-funzione" class="text-[12px]">Funzione</h3>
+            <button type="button" class="text-[13px] leading-none" aria-expanded="true" aria-controls="f-funzione-lista" aria-label="Nascondi Funzione" data-collapse>–</button>
+          </div>
+          <div id="f-funzione-lista" class="mt-4 flex flex-wrap gap-x-[6px] gap-y-[10px]">
+            <button type="button" class="soma-pill" aria-pressed="true" data-filter="Cucina">Cucina</button>
+            <button type="button" class="soma-pill" aria-pressed="false" data-filter="Vista">Vista</button>
+            <button type="button" class="soma-pill" aria-pressed="false" data-filter="Giardinaggio">Giardinaggio</button>
+            <button type="button" class="soma-pill" aria-pressed="false" data-filter="Compagnia">Compagnia</button>
+          </div>
+        </section>
+
+        <!-- Prezzo: nel mockup non ci sono valori, solo "€ min" e "€ max" -->
+        <section class="mt-6 border-t border-ghiaccio pt-7" aria-labelledby="f-prezzo">
+          <div class="flex items-center justify-between">
+            <h3 id="f-prezzo" class="text-[12px]">Prezzo</h3>
+            <button type="button" class="text-[13px] leading-none" aria-expanded="true" aria-controls="f-prezzo-lista" aria-label="Nascondi Prezzo" data-collapse>–</button>
+          </div>
+          <div id="f-prezzo-lista" class="mt-5">
+            <div class="soma-range" data-price-range>
+              <input type="range" min="0" max="100" value="0" aria-label="Prezzo minimo" data-price-min>
+              <input type="range" min="0" max="100" value="100" aria-label="Prezzo massimo" data-price-max>
+            </div>
+            <div class="mt-2 flex justify-between text-[10px] text-notte/70">
+              <span>€ min</span>
+              <span>€ max</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interruttori -->
+        <section class="mt-6 space-y-[14px] border-t border-ghiaccio pt-7" aria-label="Altre opzioni">
+          <label class="flex items-center justify-between gap-4 text-[12px]">
+            Con pacchetto IA incluso
+            <input type="checkbox" class="soma-switch" checked>
+          </label>
+          <label class="flex items-center justify-between gap-4 text-[12px]">
+            <span>
+              Compatibile con i miei pezzi
+              <span class="block text-[9px] text-notte/70">Mostra solo ciò che si aggancia</span>
+            </span>
+            <input type="checkbox" class="soma-switch">
+          </label>
+          <label class="flex items-center justify-between gap-4 text-[12px]">
+            Consegna rapida
+            <input type="checkbox" class="soma-switch">
+          </label>
+        </section>
+      </aside>
+
+      <!-- PRODOTTI -->
+      <div class="min-w-0">
+        <!-- Categorie (tab): Componenti, Pacchetti pronti, Pacchetti IA -->
+        <div id="categorie" class="flex flex-wrap gap-2" role="tablist" aria-label="Categorie del catalogo">
+          <button type="button" role="tab" id="tab-componenti" class="soma-pill h-[32px] px-[13px] font-display font-bold" aria-selected="true" aria-controls="pannello-componenti" data-tab="componenti">Componenti</button>
+          <!-- "Pacchetti pronti" non ha un mockup: il tab è visibile ma non ancora attivo -->
+          <button type="button" role="tab" id="tab-pronti" class="soma-pill h-[32px] px-[15px]" aria-selected="false" aria-disabled="true" tabindex="-1">Pacchetti pronti</button>
+          <button type="button" role="tab" id="tab-pacchetti-ia" class="soma-pill h-[32px] px-[13px]" aria-selected="false" aria-controls="pannello-pacchetti-ia" data-tab="pacchetti-ia" tabindex="-1">Pacchetti IA</button>
+        </div>
+
+        <div class="mt-[18px] flex items-center justify-between gap-4">
+          <p class="text-[11px] text-notte/80" aria-live="polite" data-results>24 risultati</p>
+          <!-- Nel mockup si vede solo "In evidenza"; le altre voci sono quelle tipiche di un catalogo -->
+          <label class="relative">
+            <span class="sr-only">Ordina i prodotti</span>
+            <select class="h-[30px] w-[143px] cursor-pointer appearance-none rounded-[4px] border-[1.5px] border-cielo bg-white pr-7 pl-3 text-[11px]">
+              <option>Ordina: In evidenza</option>
+              <option>Ordina: Prezzo crescente</option>
+              <option>Ordina: Prezzo decrescente</option>
+              <option>Ordina: Novità</option>
+            </select>
+            <svg class="pointer-events-none absolute top-1/2 right-[11px] size-[8px] -translate-y-1/2" viewBox="0 0 8 6" aria-hidden="true"><path d="M0 0h8L4 6z" fill="currentColor"/></svg>
+          </label>
+        </div>
+
+        <!-- ============ TAB: COMPONENTI ============ -->
+        <section id="pannello-componenti" role="tabpanel" aria-labelledby="tab-componenti" class="mt-[19px]" data-panel="componenti" data-results-count="24 risultati" data-breadcrumb="Componenti">
+          <h2 class="sr-only">Componenti</h2>
+          <ul class="grid gap-[31px] sm:grid-cols-2 min-[90rem]:grid-cols-3">
+            <li>
+              <article class="soma-product-card h-full">
+                <!-- Mano M1: non c'è un'immagine dedicata, si ritaglia la mano dell'immagine della hero (asset_042) -->
+                <div class="soma-product-media">
+                  <img src="assets/img/catalogo/asset_042.png" width="1720" height="680" alt="Mano robotica SOMA Mano M1" loading="lazy">
+                </div>
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Mano M1</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Presa di precisione, ideale per la cucina e per svolgere piccoli lavori quotidiani con facilità.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 000</span></p>
+                    <p class="pb-1 text-[9px] text-notte/70">Disponibile</p>
+                  </div>
+                  <a href="prodotto.html" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri e personalizza</a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/asset_044.png" width="712" height="400" alt="Piede robotico SOMA Piede P1" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Piede P1</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Appoggio stabile e passo regolare su ogni superficie, garantendo equilibrio e continuità in ogni movimento.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 000</span></p>
+                    <p class="pb-1 text-[9px] text-notte/70">Disponibile</p>
+                  </div>
+                  <a href="prodotto.html" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri e personalizza</a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/asset_033.jpg" width="2304" height="1728" alt="Occhi robotici SOMA Occhi V1" loading="lazy" class="object-[50%_58%]">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Occhi V1</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Vista assistita e personalizzabile, con soluzioni dedicate per supportare la visione in caso di daltonismo e miopia.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 000</span></p>
+                    <p class="pb-1 text-[9px] text-notte/70">Disponibile</p>
+                  </div>
+                  <a href="prodotto.html" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri e personalizza</a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/asset_046.png" width="712" height="400" alt="Naso robotico SOMA Naso N1" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Naso N1</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Riconosce profumi, rileva fughe di gas e individua alimenti prossimi alla scadenza, semplificando la vita quotidiana.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 000</span></p>
+                    <p class="pb-1 text-[9px] text-notte/70">Disponibile</p>
+                  </div>
+                  <a href="prodotto.html" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri e personalizza</a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/asset_047.png" width="712" height="400" alt="Bocca robotica SOMA Bocca L1" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Bocca L1</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Voce e conversazione interattiva per tenere compagnia, offrire supporto e fornire indicazioni durante le attività quotidiane.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 000</span></p>
+                    <p class="pb-1 text-[9px] text-notte/70">Disponibile</p>
+                  </div>
+                  <a href="prodotto.html" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri e personalizza</a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/asset_048.png" width="712" height="400" alt="Orecchio robotico SOMA Orecchio 01" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Orecchio 01</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Ascolto attento e riconoscimento dei suoni dell'ambiente circostante, anche a distanza e in presenza di rumori di fondo.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 000</span></p>
+                    <p class="pb-1 text-[9px] text-notte/70">Presto disponibile</p>
+                  </div>
+                  <!-- Avviso di disponibilità: non c'è ancora un modulo, il pulsante non fa nulla -->
+                  <button type="button" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Avvisami</button>
+                </div>
+              </article>
+            </li>
+          </ul>
+
+          <nav class="mt-[25px] flex justify-center gap-2" aria-label="Pagine dei componenti">
+            <a class="soma-page" aria-disabled="true" aria-label="Pagina precedente">‹</a>
+            <a href="#" class="soma-page" aria-current="page">1</a>
+            <a href="#" class="soma-page">2</a>
+            <a href="#" class="soma-page">3</a>
+            <a href="#" class="soma-page" aria-label="Pagina successiva">›</a>
+          </nav>
+        </section>
+
+        <!-- ============ TAB: PACCHETTI IA ============ -->
+        <section id="pannello-pacchetti-ia" role="tabpanel" aria-labelledby="tab-pacchetti-ia" class="mt-[19px]" data-panel="pacchetti-ia" data-results-count="11 risultati" data-breadcrumb="Pacchetti IA" hidden>
+          <h2 class="sr-only">Pacchetti IA</h2>
+          <ul class="grid gap-[31px] sm:grid-cols-2 min-[90rem]:grid-cols-3">
+            <li>
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/asset_049.png" width="712" height="400" alt="Mano robotica che taglia una zucchina su un tagliere" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Cucina</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Ricette, tempi e sicurezza ai fornelli, ti guida passo passo mentre cucini con consigli pratici e semplici.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="font-display text-[24px] leading-none font-bold">€ 000</p>
+                    <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
+                  </div>
+                  <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/asset_050.png" width="712" height="400" alt="Mano robotica che annaffia una pianta in vaso" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Giardinaggio</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Cura delle piante e dell'orto, annaffia e ti ricorda quando serve, seguendo le loro esigenze giorno dopo giorno.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="font-display text-[24px] leading-none font-bold">€ 000</p>
+                    <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
+                  </div>
+                  <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/asset_051.png" width="712" height="400" alt="Mano robotica che ripone un maglione in un cassetto" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Organizzazione</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Agenda, promemoria e routine di ogni giorno, sempre al posto giusto per organizzare al meglio il tuo tempo.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="font-display text-[24px] leading-none font-bold">€ 000</p>
+                    <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
+                  </div>
+                  <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/asset_052.png" width="712" height="400" alt="Mano robotica blu che accarezza i capelli di una donna" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Failed Situation</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Ti manca il tuo ex? Lui ti sta vicino e ti fa i grattini, offrendoti coccole e conforto quando ne hai più bisogno.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="font-display text-[24px] leading-none font-bold">€ 000</p>
+                    <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
+                  </div>
+                  <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/asset_053.png" width="712" height="400" alt="Orecchio robotico su un tavolo durante una riunione, accanto a un portatile con la trascrizione" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Verbale</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Ascolta le riunioni e scrive il verbale al posto tuo, annotando i punti chiave e le decisioni più importanti.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="font-display text-[24px] leading-none font-bold">€ 000</p>
+                    <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
+                  </div>
+                  <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/asset_054.png" width="712" height="400" alt="Naso robotico che emette vapore profumato su un tavolo di legno" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Home-Scent</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Ricostruisce gli odori del tuo passato, dalla cucina della nonna alla pioggia sull'asfalto, risvegliando vecchi ricordi.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="font-display text-[24px] leading-none font-bold">€ 000</p>
+                    <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
+                  </div>
+                  <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
+                </div>
+              </article>
+            </li>
+          </ul>
+
+          <nav class="mt-[25px] flex justify-center gap-2" aria-label="Pagine dei pacchetti IA">
+            <a class="soma-page" aria-disabled="true" aria-label="Pagina precedente">‹</a>
+            <a href="#" class="soma-page" aria-current="page">1</a>
+            <a href="#" class="soma-page">2</a>
+            <a href="#" class="soma-page" aria-label="Pagina successiva">›</a>
+          </nav>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!--
+    Invito finale + footer — come nel mockup del catalogo.
+    Sfondo della fascia: asset_014 (1920×296). Nota: il footer della Home è ancora la versione base.
+  -->
+  <div class="relative bg-[url(../assets/img/catalogo/asset_014.png)] bg-cover bg-top">
+    <section class="soma-shell flex flex-col gap-6 border-b border-cielo/60 px-[22px] pt-10 pb-9 lg:flex-row lg:pt-[37px] lg:items-center lg:justify-between" aria-labelledby="cta-titolo">
+      <div class="lg:max-w-[640px]">
+        <h2 id="cta-titolo" class="text-[24px] leading-[30px]">Non sai da dove iniziare?</h2>
+        <p class="mt-1 text-[15px] leading-[18px] text-notte/80">Ti spieghiamo come funziona SOMA, passo dopo passo. Puoi chiedere al chatbot o parlare con una persona.</p>
+      </div>
+      <div class="flex flex-wrap gap-[11px]">
+        <a href="come-funziona.html" class="soma-btn-sm soma-btn-sm-primary w-[117px]">Leggi la guida</a>
+        <a href="contatti.html" class="soma-btn-sm soma-btn-sm-outline w-[164px]">Parla con un operatore</a>
+      </div>
+    </section>
+
+    <footer class="pt-9 pb-10">
+      <div class="soma-shell rounded-[16px] bg-porcellana/80 px-[22px] pt-[28px] pb-4">
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1fr_317px_317px_174px]">
+          <div>
+            <p class="font-display text-[21px] leading-none font-bold">SOMA</p>
+            <p class="mt-4 text-[12px] text-notte/80">Componenti robotici intelligenti per la vita di ogni giorno.</p>
+          </div>
+          <div>
+            <h2 class="text-[13px]">Menù</h2>
+            <ul class="mt-3 space-y-[6px] text-[12px] text-notte/80">
+              <li><a href="catalogo.html" class="hover:text-notte">Catalogo</a></li>
+              <li><a href="come-funziona.html" class="hover:text-notte">Come funziona</a></li>
+              <li><a href="about.html" class="hover:text-notte">About us</a></li>
+              <li><a href="contatti.html" class="hover:text-notte">Contatti e FAQ</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-[13px]">Contatti</h2>
+            <ul class="mt-3 space-y-[6px] text-[12px] text-notte/80">
+              <li>info@soma.it</li>
+              <li>+39 000 000 0000</li>
+              <li>Via Esempio 00, Milano</li>
+              <li>Lun–Ven · 9:00–18:00</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-[13px]">Seguici</h2>
+            <!-- I profili social non esistono: i link sono segnaposto -->
+            <ul class="mt-3 flex gap-[10px]">
+              <li>
+                <a href="#" class="flex size-[36px] items-center justify-center rounded-[8px] border-[1.5px] border-notte" aria-label="Instagram">
+                  <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex size-[36px] items-center justify-center rounded-[8px] border-[1.5px] border-notte" aria-label="Facebook">
+                  <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex size-[36px] items-center justify-center rounded-[8px] border-[1.5px] border-notte" aria-label="LinkedIn">
+                  <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex size-[36px] items-center justify-center rounded-[8px] border-[1.5px] border-notte" aria-label="YouTube">
+                  <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-5 flex flex-col gap-2 border-t border-notte/40 pt-[18px] text-[10px] text-notte/80 sm:flex-row sm:justify-between">
+          <p>© 2050 SOMA · A smart-limb project</p>
+          <p><a href="#" class="hover:text-notte">Privacy</a> · <a href="#" class="hover:text-notte">Termini</a> · <a href="#" class="hover:text-notte">Accessibilità</a></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
