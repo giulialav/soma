@@ -8,27 +8,409 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="dist/output.css">
+<script src="js/menu.js" defer></script>
 </head>
 <body>
-    <header class="px-4 pt-6 lg:pt-10">
-  <nav class="mx-auto flex max-w-[1565px] items-center justify-between rounded-2xl bg-base-100 px-5 py-3">
-    <a href="index.html" class="font-display text-xl font-bold">SOMA</a>
+  <!--
+    Header — Figma: "Header" 439:1136 (desktop), header glass del frame 452:786 (mobile).
+    Desktop: barra 1565×50, raggio 15, fondo Porcellana. Mobile: vetro 370×56, raggio 16.
+  -->
+  <header class="absolute inset-x-0 top-0 z-30 pt-4 lg:pt-10">
+    <nav aria-label="Navigazione principale" class="soma-shell soma-glass relative rounded-2xl lg:rounded-[15px] lg:border-0 lg:bg-porcellana lg:backdrop-blur-none">
+      <div class="flex h-14 items-center justify-between pl-5 pr-[21px] lg:h-[50px] lg:px-[22px]">
+        <a href="index.html" class="font-display text-[23px] leading-none font-bold lg:text-[21px]" aria-label="SOMA, vai alla Home">SOMA</a>
 
-    <ul class="hidden items-center gap-10 text-sm lg:flex">
-      <li><a href="catalogo.html">Catalogo</a></li>
-      <li><a href="come-funziona.html">Come funziona</a></li>
-      <li><a href="about.html">About us</a></li>
-      <li><a href="contatti.html">Contatti</a></li>
-      <li><a href="carrello.html" class="font-display font-bold">Carrello</a></li>
+        <!-- Menu desktop -->
+        <ul class="hidden items-center gap-9 text-[13px] text-notte/70 lg:flex">
+          <li><a href="catalogo.html" class="hover:text-notte">Catalogo</a></li>
+          <li><a href="come-funziona.html" class="hover:text-notte">Come funziona</a></li>
+          <li><a href="about.html" class="hover:text-notte">About us</a></li>
+          <li><a href="contatti.html" class="hover:text-notte">Contatti</a></li>
+          <li>
+            <a href="carrello.html" class="flex items-center gap-1 font-display font-bold text-notte">
+              <svg class="size-[17px]" viewBox="295 82 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M301 84L298 88V102C298 102.53 298.211 103.039 298.586 103.414C298.961 103.789 299.47 104 300 104H314C314.53 104 315.039 103.789 315.414 103.414C315.789 103.039 316 102.53 316 102V88L313 84H301Z"/>
+                <path d="M298 88H316"/>
+                <path d="M311 92C311 93.0609 310.579 94.0783 309.828 94.8284C309.078 95.5786 308.061 96 307 96C305.939 96 304.922 95.5786 304.172 94.8284C303.421 94.0783 303 93.0609 303 92"/>
+              </svg>
+              Carrello
+            </a>
+          </li>
+        </ul>
+
+        <!-- Azioni mobile: carrello con contatore e pulsante menu -->
+        <div class="flex items-center gap-[19px] lg:hidden">
+          <a href="carrello.html" class="relative block size-6" aria-label="Carrello, 0 articoli">
+            <svg class="size-6" viewBox="295 82 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M301 84L298 88V102C298 102.53 298.211 103.039 298.586 103.414C298.961 103.789 299.47 104 300 104H314C314.53 104 315.039 103.789 315.414 103.414C315.789 103.039 316 102.53 316 102V88L313 84H301Z"/>
+              <path d="M298 88H316"/>
+              <path d="M311 92C311 93.0609 310.579 94.0783 309.828 94.8284C309.078 95.5786 308.061 96 307 96C305.939 96 304.922 95.5786 304.172 94.8284C303.421 94.0783 303 93.0609 303 92"/>
+            </svg>
+            <span class="absolute -top-1.5 left-4 flex h-[15px] min-w-[17px] items-center justify-center rounded-full bg-notte px-1 text-[10px] leading-none font-bold text-white" aria-hidden="true">0</span>
+          </a>
+          <button type="button" class="flex size-[26px] items-center justify-center" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu" data-menu-toggle>
+            <svg class="size-[26px]" viewBox="343 79 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M347.333 86.583H364.666M347.333 91.9997H364.666M347.333 97.4163H364.666"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!--
+        Menu mobile aperto: NON presente nei mockup Figma. Versione minima con le stesse
+        voci del menu desktop, da sostituire quando il design sarà disponibile.
+      -->
+      <ul id="menu-mobile" class="space-y-1 border-t border-white/90 px-5 pt-2 pb-4 text-[15px] lg:hidden" hidden>
+        <li><a href="catalogo.html" class="block py-2">Catalogo</a></li>
+        <li><a href="come-funziona.html" class="block py-2">Come funziona</a></li>
+        <li><a href="about.html" class="block py-2">About us</a></li>
+        <li><a href="contatti.html" class="block py-2">Contatti</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!--
+      Hero — Figma: "Hero" 478:823 + "Hero · sfondo sfumato" 478:822 (desktop), "Hero" 452:787 (mobile).
+    -->
+    <section class="soma-hero soma-hero-bg relative overflow-hidden pt-[104px] pb-[72px] lg:pt-[215px] lg:pb-0" aria-labelledby="hero-titolo">
+      <div class="soma-container soma-hero-content relative z-10 text-center lg:text-left">
+        <!-- Etichetta di pagina: presente solo nel mockup mobile -->
+        <p class="soma-eyebrow mb-4 lg:hidden">Home</p>
+
+        <h1 id="hero-titolo" class="soma-display soma-hero-title">
+          Il robot che vuoi,<br>
+          un pezzo alla volta.
+        </h1>
+
+        <p class="soma-lead soma-hero-lead">
+          Componenti intelligenti da<br>
+          scegliere e montare.
+        </p>
+
+        <a href="catalogo.html" class="btn btn-primary soma-btn soma-hero-cta w-full lg:w-[216px]">Vai al catalogo</a>
+      </div>
+
+      <!-- Mano robotica — Figma 478:831 "Hero · mano (PNG trasparente)", esportata a 2x (3414×1064) -->
+      <figure class="soma-hero-media" aria-hidden="true">
+        <img src="assets/img/home/hero-mano.png" alt="" width="1707" height="532" fetchpriority="high">
+      </figure>
+    </section>
+
+    <!--
+      Componenti staccabili — Figma: "Componenti staccabili" 439:849 (desktop), 452:855 (mobile).
+      Immagine: 439:850 "Immagine · componenti (sfumata sopra e sotto)" — la sfumatura è nel canale alpha del PNG.
+    -->
+    <section class="pt-[15px] pb-[21px] lg:pt-[99px] lg:pb-0" aria-labelledby="componenti-titolo">
+      <div class="px-6 text-center lg:mx-auto lg:w-[min(100%-96px,1520px)] lg:px-0">
+        <h2 id="componenti-titolo" class="soma-h2 lg:text-[40px] lg:leading-[51px]">
+          Ogni pezzo fa una cosa,<br class="lg:hidden">
+          e la fa bene.
+        </h2>
+        <p class="soma-body mt-[14px] lg:mt-[24.5px]">
+          Mano, occhi, bocca, braccio: scegli il componente che ti serve<br class="hidden lg:inline">
+          e aggiungilo quando vuoi. Non devi comprare un robot intero.<br class="hidden lg:inline">
+          Si stacca e si attacca senza strumenti.
+        </p>
+      </div>
+
+      <figure class="relative mt-5 h-[320px] lg:mt-[41.5px] lg:h-auto">
+        <img src="assets/img/home/componenti-testa.png" width="1920" height="600" loading="lazy" decoding="async"
+             alt="Testa robotica SOMA con volto, occhi e calotta come parti separabili"
+             class="h-full w-full object-cover lg:h-auto">
+        <p class="soma-glass-label absolute top-[92px] left-4 lg:top-[34%] lg:left-[21.875%]">Occhi · sostituibili</p>
+        <p class="soma-glass-label absolute top-[222px] right-4 lg:top-[67.33%] lg:right-auto lg:left-[62.5%]">Bocca · voce naturale</p>
+      </figure>
+    </section>
+
+    <!--
+      Vantaggi — Figma: "Punti di forza" 439:832 (desktop, 3 colonne), 452:831 (mobile, card in vetro).
+      Le icone desktop e mobile sono disegnate diversamente nei due mockup: si usano entrambe.
+    -->
+    <section class="pt-8 pb-12 lg:pt-[117px] lg:pb-0" aria-label="I vantaggi di SOMA">
+      <ul class="soma-container space-y-3 lg:mx-auto lg:grid lg:w-full lg:max-w-[1560px] lg:grid-cols-3 lg:space-y-0">
+        <li class="soma-feature">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-ghiaccio lg:hidden" aria-hidden="true">
+            <svg class="size-6" viewBox="47 1263 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M68 1271C67.9996 1270.65 67.9071 1270.3 67.7315 1270C67.556 1269.7 67.3037 1269.45 67 1269.27L60 1265.27C59.696 1265.09 59.3511 1265 59 1265C58.6489 1265 58.304 1265.09 58 1265.27L51 1269.27C50.6963 1269.45 50.444 1269.7 50.2685 1270C50.0929 1270.3 50.0004 1270.65 50 1271V1279C50.0004 1279.35 50.0929 1279.7 50.2685 1280C50.444 1280.3 50.6963 1280.55 51 1280.73L58 1284.73C58.304 1284.91 58.6489 1285 59 1285C59.3511 1285 59.696 1284.91 60 1284.73L67 1280.73C67.3037 1280.55 67.556 1280.3 67.7315 1280C67.9071 1279.7 67.9996 1279.35 68 1279V1271Z"/>
+              <path d="M50.2998 1270L58.9998 1275L67.6998 1270"/>
+              <path d="M59 1285V1275"/>
+            </svg>
+          </span>
+          <span class="hidden h-[57px] items-start lg:flex" aria-hidden="true">
+            <svg width="45.6" height="52" viewBox="415.7 1801.6 45.6 52" fill="none" stroke="currentColor" stroke-width="3.52" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M438.5 1803.6L459.3 1815.6V1839.6L438.5 1851.6L417.7 1839.6V1815.6L438.5 1803.6Z"/>
+              <path d="M417.7 1815.6L438.5 1827.6M438.5 1827.6L459.3 1815.6M438.5 1827.6V1851.6"/>
+            </svg>
+          </span>
+          <div class="pt-[1.5px] lg:pt-0">
+            <p class="font-display text-[17px] leading-[22px] font-bold lg:mt-[84.6px] lg:text-[22px] lg:leading-[28px]">Componenti su misura</p>
+            <p class="mt-[5px] text-[14px] leading-[18px] text-notte/70 lg:mt-2 lg:text-[16px] lg:leading-[21px]">Scegli solo ciò che ti serve.</p>
+          </div>
+        </li>
+
+        <li class="soma-feature">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-ghiaccio lg:hidden" aria-hidden="true">
+            <svg class="size-6" viewBox="47 1353 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M51.0005 1367C50.8112 1367 50.6257 1366.95 50.4654 1366.85C50.3052 1366.75 50.1767 1366.6 50.095 1366.43C50.0133 1366.26 49.9818 1366.07 50.004 1365.88C50.0262 1365.69 50.1013 1365.52 50.2205 1365.37L60.1205 1355.17C60.1947 1355.08 60.2959 1355.03 60.4075 1355.01C60.519 1354.98 60.6342 1355 60.7342 1355.06C60.8342 1355.11 60.9131 1355.2 60.9578 1355.3C61.0026 1355.4 61.0106 1355.52 60.9805 1355.63L59.0605 1361.65C59.0039 1361.8 58.9849 1361.96 59.0051 1362.12C59.0253 1362.29 59.0841 1362.44 59.1766 1362.57C59.269 1362.7 59.3923 1362.81 59.5358 1362.89C59.6793 1362.96 59.8387 1363 60.0005 1363H67.0005C67.1897 1363 67.3752 1363.05 67.5355 1363.15C67.6958 1363.25 67.8242 1363.4 67.9059 1363.57C67.9876 1363.74 68.0192 1363.93 67.997 1364.12C67.9748 1364.3 67.8997 1364.48 67.7805 1364.63L57.8805 1374.83C57.8062 1374.92 57.705 1374.97 57.5935 1374.99C57.482 1375.01 57.3668 1375 57.2668 1374.94C57.1667 1374.89 57.0879 1374.8 57.0431 1374.7C56.9984 1374.6 56.9904 1374.48 57.0205 1374.37L58.9405 1368.35C58.9971 1368.2 59.0161 1368.04 58.9959 1367.87C58.9757 1367.71 58.9168 1367.56 58.8244 1367.43C58.732 1367.3 58.6087 1367.19 58.4652 1367.11C58.3217 1367.04 58.1622 1367 58.0005 1367H51.0005Z"/>
+            </svg>
+          </span>
+          <span class="hidden h-[57px] items-start lg:flex" aria-hidden="true">
+            <svg width="42.4" height="55.2" viewBox="937.3 1800 42.4 55.2" fill="none" stroke="currentColor" stroke-width="3.52" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M963.3 1802L939.3 1830.8H956.9L953.7 1853.2L977.7 1822.8H960.1L963.3 1802Z"/>
+            </svg>
+          </span>
+          <div class="pt-[1.5px] lg:pt-0">
+            <p class="font-display text-[17px] leading-[22px] font-bold lg:mt-[84.6px] lg:text-[22px] lg:leading-[28px]">Pacchetti IA</p>
+            <p class="mt-[5px] text-[14px] leading-[18px] text-notte/70 lg:mt-2 lg:text-[16px] lg:leading-[21px]">Ogni pezzo impara cose nuove.</p>
+          </div>
+        </li>
+
+        <li class="soma-feature">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-ghiaccio lg:hidden" aria-hidden="true">
+            <svg class="size-6" viewBox="47 1443 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M67 1456C67 1461 63.5 1463.5 59.34 1464.95C59.1222 1465.02 58.8855 1465.02 58.67 1464.94C54.5 1463.5 51 1461 51 1456V1449C51 1448.74 51.1054 1448.48 51.2929 1448.29C51.4804 1448.11 51.7348 1448 52 1448C54 1448 56.5 1446.8 58.24 1445.28C58.4519 1445.1 58.7214 1445 59 1445C59.2786 1445 59.5481 1445.1 59.76 1445.28C61.51 1446.81 64 1448 66 1448C66.2652 1448 66.5196 1448.11 66.7071 1448.29C66.8946 1448.48 67 1448.74 67 1449V1456Z"/>
+            </svg>
+          </span>
+          <span class="hidden h-[57px] items-start lg:flex" aria-hidden="true">
+            <svg width="45.6" height="56.8" viewBox="1455.7 1800 45.6 56.8" fill="none" stroke="currentColor" stroke-width="3.52" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1478.5 1802L1499.3 1810V1829.2C1499.3 1842 1489.7 1850 1478.5 1854.8C1467.3 1850 1457.7 1842 1457.7 1829.2V1810L1478.5 1802Z"/>
+            </svg>
+          </span>
+          <div class="pt-[1.5px] lg:pt-0">
+            <p class="font-display text-[17px] leading-[22px] font-bold lg:mt-[84.6px] lg:text-[22px] lg:leading-[28px]">Acquisto sicuro</p>
+            <p class="mt-[5px] text-[14px] leading-[18px] text-notte/70 lg:mt-2 lg:text-[16px] lg:leading-[21px]">Controlliamo noi la compatibilità.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!--
+      Pacchetti IA — Figma: immagine 443:905 + testi "Pacchetti IA" 439:859 (desktop), "Pacchetti IA" 452:864 (mobile).
+    -->
+    <section class="pb-14 lg:pt-[172px] lg:pb-[80px]" aria-labelledby="pacchetti-titolo">
+      <img src="assets/img/home/pacchetti-ia-libreria.jpg" width="1536" height="1024" loading="lazy" decoding="async"
+           alt="Braccio robotico SOMA che prende un libro da una libreria"
+           class="h-[320px] w-full object-cover lg:mx-auto lg:aspect-[1565/573] lg:h-auto lg:w-[min(100%-32px,1565px)] lg:rounded-[30px] lg:object-[50%_34.5%]">
+      <div class="mt-5 px-6 text-center lg:mx-auto lg:mt-[72px] lg:w-[min(100%-96px,1520px)] lg:px-0">
+        <h2 id="pacchetti-titolo" class="soma-h2">
+          Un pacchetto IA<br class="lg:hidden">
+          per ogni compito.
+        </h2>
+        <p class="soma-body mt-[14px] lg:mt-[29.5px]">
+          Cucina, giardinaggio, organizzazione: ogni componente impara<br class="hidden lg:inline">
+          con i pacchetti IA, anche aggiunti in un secondo momento.<br class="hidden lg:inline">
+          Semplici da scegliere, pensati per tutti.
+        </p>
+      </div>
+    </section>
+   <section class="mt-12 lg:mt-16" aria-label="Galleria pacchetti IA">
+
+   <section class="mx-auto max-w-[1565px] lg:px-4" aria-label="Galleria pacchetti IA" data-carousel>
+
+            <!-- CAROSELLO FOTO -->
+  <div class="relative">
+
+    <div class="carousel carousel-center w-full gap-3 px-[12.5%] lg:gap-4 lg:px-0" data-carousel-track>
+      <div class="carousel-item w-[75%] lg:w-full">
+        <img src="assets/img/home/galleria-cucina.jpg"
+             alt="Il robot SOMA aiuta in cucina con le erbe aromatiche"
+             class="aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-[1565/575]">
+      </div>
+      <div class="carousel-item w-[75%] lg:w-full">
+        <img src="assets/img/home/galleria-giardino.jpeg"
+             alt="Il robot SOMA aiuta in giardino"
+             class="aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-[1565/575]">
+      </div>
+      <div class="carousel-item w-[75%] lg:w-full">
+        <img src="assets/img/home/galleria-organizzazione.jpeg"
+             alt="Il robot SOMA aiuta a organizzare la casa"
+             class="aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-[1565/575]">
+      </div>
+    </div>
+
+    <button type="button" data-carousel-prev aria-label="Foto precedente"
+            class="btn btn-circle absolute left-14 top-1/2 hidden -translate-y-1/2 border-0 bg-base-100/90 lg:flex">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button type="button" data-carousel-next aria-label="Foto successiva"
+            class="btn btn-circle absolute right-14 top-1/2 hidden -translate-y-1/2 border-0 bg-base-100/90 lg:flex">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+  </div>
+
+  <div class="mt-6 flex justify-center gap-2 lg:mt-10">
+    <button type="button" data-carousel-dot aria-label="Vai alla foto 1" class="size-2.5 rounded-full bg-primary"></button>
+    <button type="button" data-carousel-dot aria-label="Vai alla foto 2" class="size-2.5 rounded-full bg-secondary"></button>
+    <button type="button" data-carousel-dot aria-label="Vai alla foto 3" class="size-2.5 rounded-full bg-secondary"></button>
+  </div>
+
+<!-- Recensioni -->
+<section class="mx-auto mt-16 max-w-[1565px] lg:mt-24 lg:px-4" aria-labelledby="recensioni-titolo"
+         data-carousel data-carousel-start="1" data-carousel-fade>
+
+  <h2 id="recensioni-titolo" class="px-6 font-display text-2xl font-bold lg:px-6 lg:text-3xl">Dicono di noi</h2>
+
+  <div class="relative mt-6 lg:mt-10">
+
+    <div class="carousel carousel-center w-full gap-3 px-[7.5%] lg:gap-4 lg:px-[21.5%]" data-carousel-track>
+
+      <div class="carousel-item w-[85%] opacity-50 lg:w-[57%]">
+        <article class="card h-full w-full border border-secondary/40 bg-white shadow-sm">
+          <div class="card-body p-6">
+            <p class="tracking-widest" aria-label="Valutazione: 5 stelle su 5"><span aria-hidden="true">★★★★★</span></p>
+            <blockquote class="mb-4 mt-3 text-[15px] leading-relaxed text-notte/80">
+              Presa delicata e precisa. L'assistenza mi ha risposto subito quando ho avuto un dubbio.
+            </blockquote>
+            <div class="mt-auto flex items-center gap-3 border-t border-secondary/40 pt-4">
+              <img src="assets/img/home/avatar-giorgio.png" alt="" width="40" height="40" class="size-10 rounded-full object-cover">
+              <div>
+                <p class="font-display text-sm font-bold">Giorgio P.</p>
+                <p class="text-xs text-notte/70">Acquisto verificato</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="carousel-item w-[85%] lg:w-[57%]">
+        <article class="card h-full w-full border border-secondary/40 bg-white shadow-md">
+          <div class="card-body p-6">
+            <p class="tracking-widest" aria-label="Valutazione: 5 stelle su 5"><span aria-hidden="true">★★★★★</span></p>
+            <blockquote class="mb-4 mt-3 text-[15px] leading-relaxed text-notte/80">
+              Facile da montare e da staccare. Con il pacchetto cucina mi aiuta ogni giorno senza complicazioni.
+            </blockquote>
+            <div class="mt-auto flex items-center gap-3 border-t border-secondary/40 pt-4">
+              <img src="assets/img/home/avatar-marta.png" alt="" width="40" height="40" class="size-10 rounded-full object-cover">
+              <div>
+                <p class="font-display text-sm font-bold">Marta B.</p>
+                <p class="text-xs text-notte/70">Acquisto verificato</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="carousel-item w-[85%] opacity-50 lg:w-[57%]">
+        <article class="card h-full w-full border border-secondary/40 bg-white shadow-sm">
+          <div class="card-body p-6">
+            <p class="tracking-widest" aria-label="Valutazione: 5 stelle su 5"><span aria-hidden="true">★★★★★</span></p>
+            <blockquote class="mb-4 mt-3 text-[15px] leading-relaxed text-notte/80">
+              Mi hanno fatto controllare la compatibilità prima di sbagliare acquisto. Tutto chiaro e semplice.
+            </blockquote>
+            <div class="mt-auto flex items-center gap-3 border-t border-secondary/40 pt-4">
+              <span class="flex size-10 items-center justify-center rounded-full bg-ghiaccio font-display text-sm font-bold" aria-hidden="true">LR</span>
+              <div>
+                <p class="font-display text-sm font-bold">Luca R.</p>
+                <p class="text-xs text-notte/70">Acquisto verificato</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+
+    <button type="button" data-carousel-prev aria-label="Recensione precedente"
+            class="btn btn-circle btn-sm absolute left-2 top-1/2 -translate-y-1/2 border-0 bg-base-100/90 lg:btn-md lg:left-14">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button type="button" data-carousel-next aria-label="Recensione successiva"
+            class="btn btn-circle btn-sm absolute right-2 top-1/2 -translate-y-1/2 border-0 bg-base-100/90 lg:btn-md lg:right-14">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<!-- App -->
+<section class="mx-auto mt-20 max-w-[1565px] px-6 lg:mt-32 lg:px-4" aria-labelledby="app-titolo">
+  <div class="flex flex-col items-center gap-8 lg:flex-row lg:justify-center lg:gap-16">
+
+    <img src="assets/img/home/app-telefono.png" width="193" height="387" loading="lazy"
+     alt="Schermata dell'app SOMA con la forza di presa e i pacchetti IA della Mano M1"
+     class="h-auto w-[200px] lg:w-[193px]">
+
+    <div class="w-full text-left lg:max-w-[400px]">
+      <h2 id="app-titolo" class="text-2xl lg:text-[28px] lg:leading-tight">
+        Controlla il tuo componente dal tuo telefono.
+      </h2>
+      <p class="mt-4 text-sm text-notte/70 lg:mt-6">
+        Programma azioni, condividi la tua configurazione con un amico o chiedi aiuto ad un operatore.
+      </p>
+      <div class="mt-6 flex flex-col gap-3 lg:mt-10 lg:flex-row">
+        <a href="#" class="btn btn-primary w-full lg:w-auto">Scarica l'app</a>
+        <a href="come-funziona.html" class="btn btn-outline btn-primary w-full lg:w-auto">Scopri come</a>
+      </div>
+    </div>
+
+    <ul class="w-full space-y-4 lg:w-auto lg:space-y-16 lg:border-l lg:border-secondary/40 lg:pl-12">
+      <li class="flex items-center gap-3">
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-base-200 lg:bg-transparent" aria-hidden="true">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        Compatibilità verificata prima di pagare
+      </li>
+      <li class="flex items-center gap-3">
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-base-200 lg:bg-transparent" aria-hidden="true">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        Pacchetti IA anche dopo l'acquisto
+      </li>
+      <li class="flex items-center gap-3">
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-base-200 lg:bg-transparent" aria-hidden="true">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        Assistenza con una persona vera
+      </li>
+      <li class="flex items-center gap-3">
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-base-200 lg:bg-transparent" aria-hidden="true">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        Spedizione e resi semplici
+      </li>
     </ul>
-  </nav>
-</header>
-  <main class="p-6">
-    <h1 class="text-4xl">Il robot che vuoi, un pezzo alla volta.</h1>
-    <p class="mt-4">Componenti intelligenti da scegliere e montare.</p>
-    <a href="#" class="btn btn-primary mt-6">Vai al catalogo</a>
-    <main class="mx-auto max-w-[1565px] px-5 py-12"></main>
+
+  </div>
+</section>
+
   </main>
+
+  <div class="mt-20 bg-linear-to-b from-base-100 to-base-300 lg:mt-32">
+
+  <section class="mx-auto flex max-w-[1565px] flex-col gap-6 px-6 pt-12 pb-8 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:pt-10" aria-labelledby="cta-titolo">
+    <div class="lg:max-w-[560px]">
+      <h2 id="cta-titolo" class="text-2xl lg:text-xl">
+        <span class="lg:hidden">Pronto a iniziare?</span>
+        <span class="hidden lg:inline">Non sai da dove iniziare?</span>
+      </h2>
+      <p class="mt-3 text-notte/70 lg:mt-2 lg:text-sm">
+        <span class="lg:hidden">Scegli il tuo primo componente dal catalogo o parla con una persona.</span>
+        <span class="hidden lg:inline">Ti spieghiamo come funziona SOMA, passo dopo passo. Puoi chiedere al chatbot o parlare con una persona.</span>
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3 lg:flex-row">
+      <a href="catalogo.html" class="btn btn-primary w-full lg:hidden">Vai al catalogo</a>
+      <a href="come-funziona.html" class="btn btn-primary hidden lg:inline-flex">Leggi la guida</a>
+
+      <a href="contatti.html" class="btn btn-outline btn-primary w-full bg-white hover:bg-primary hover:text-primary-content lg:hidden">Parla con una persona</a>
+      <a href="contatti.html" class="btn btn-outline btn-primary hidden bg-white hover:bg-primary hover:text-primary-content lg:inline-flex">Parla con un operatore</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
   <footer class="px-4 pb-10">
   <div class="mx-auto max-w-[1565px] rounded-2xl bg-base-100 px-5 py-8">
     <div class="grid gap-8 lg:grid-cols-4">
@@ -61,5 +443,6 @@
     <p class="mt-8 border-t border-secondary pt-4 text-xs">© 2050 SOMA · A smart-limb project</p>
   </div>
 </footer>
+<script type="module" src="js/carousel.js"></script>
 </body>
 </html>

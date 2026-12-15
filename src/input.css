@@ -21,9 +21,23 @@
   --radius-field: 0.5rem;
 }
 
+/*
+  Design system SOMA — fonte: Figma, slide "02 · Look & feel in sintesi".
+  Nomi colore come nel file Figma; i valori coincidono con il tema DaisyUI sopra.
+*/
 @theme {
   --font-display: "Space Grotesk", sans-serif;
   --font-sans: "DM Sans", sans-serif;
+
+  --color-notte: #14376B;      /* Testo e azioni */
+  --color-cielo: #9CC8E6;      /* Bordi e accenti */
+  --color-acqua: #D4EEF8;      /* Immagini */
+  --color-ghiaccio: #E7EFF7;   /* Sezioni e card */
+  --color-porcellana: #F5F8FB; /* Sfondo pagina */
+
+  /* Ombre misurate negli SVG dei mockup (colore Notte) */
+  --shadow-soma-btn: 0 6px 16px rgb(20 55 107 / 0.18);
+  --shadow-soma-card: 0 8px 24px rgb(20 55 107 / 0.08);
 }
 
 @layer base {
@@ -32,5 +46,247 @@
   }
   h1, h2, h3 {
     @apply font-display font-bold;
+  }
+}
+
+@layer components {
+  /* Contenitore di contenuto: desktop 1520 px (margini 200 su 1920), mobile margini 20 */
+  .soma-container {
+    width: min(100% - 40px, 1520px);
+    margin-inline: auto;
+  }
+  @media (width >= 64rem) {
+    .soma-container {
+      width: min(100% - 96px, 1520px);
+    }
+  }
+
+  /* Contenitore di header e footer: 1565 px su desktop, 370 px su 402 (margini 16) */
+  .soma-shell {
+    width: min(100% - 32px, 1565px);
+    margin-inline: auto;
+  }
+
+  /* Vetro: bianco semitrasparente, bordo bianco, sfocatura dello sfondo (Figma bg blur 18) */
+  .soma-glass {
+    background-color: rgb(255 255 255 / 0.55);
+    border: 1px solid rgb(255 255 255 / 0.9);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+  }
+
+  /* Pulsante primario: si appoggia a .btn .btn-primary di DaisyUI */
+  .soma-btn {
+    height: 54px;
+    padding-inline: 24px;
+    border-radius: 10px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: var(--shadow-soma-btn);
+  }
+  @media (width >= 64rem) {
+    .soma-btn {
+      height: 56px;
+      border-radius: 12px;
+      box-shadow: none;
+    }
+  }
+
+  /* Tipografia */
+  .soma-eyebrow {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(20 55 107 / 0.6);
+  }
+  .soma-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 35px;
+    line-height: 40px;
+  }
+  .soma-lead {
+    font-size: 17px;
+    line-height: 25px;
+    color: rgb(20 55 107 / 0.7);
+  }
+  @media (width >= 64rem) {
+    .soma-display {
+      font-size: 64px;
+      line-height: 70px;
+    }
+    .soma-lead {
+      font-size: 20px;
+      line-height: 30px;
+    }
+  }
+
+  /*
+    Hero: composizione proporzionale ai mockup Figma.
+    Mobile (riferimento 402 px): mano 640×200 a x −36, 24 px sotto il bordo del pulsante.
+    Desktop (riferimento 1920 px): mano 1706.88×532 a x 213.12, y 230 (livello 478:831).
+    La sezione è un container: le unità cqw si riferiscono alla sua larghezza.
+  */
+  .soma-hero {
+    container-type: inline-size;
+  }
+  .soma-hero-title {
+    font-size: clamp(28px, 8.7065cqw, 35px); /* 35 px a 402, mai sotto 28 px */
+    line-height: 1.143;
+  }
+  .soma-hero-lead {
+    margin-top: 16px;
+  }
+  .soma-hero-cta {
+    margin-top: 28px;
+  }
+  .soma-hero-media {
+    position: relative;
+    margin-top: -5.97cqw;           /* −24 px a 402 */
+    height: 49.62cqw;               /* 640 / 3.2086 = 200 px a 402 */
+    pointer-events: none;
+  }
+  .soma-hero-media img {
+    position: absolute;
+    top: 0;
+    left: -8.955cqw;                /* −36 px a 402 */
+    width: 159.2cqw;                /* 640 px a 402 */
+    max-width: none;
+    height: auto;
+  }
+  @media (width >= 64rem) {
+    .soma-hero > * {
+      /* 1 px di design: il contenitore da 1520 px a 1920 */
+      --u: calc(min(100cqw - 96px, 1520px) / 1520);
+      --hero-left: calc((100cqw - min(100cqw - 96px, 1520px)) / 2 + var(--u) * 13.12);
+      /* proporzionale fino a 1920; oltre, la mano si allunga fino al bordo destro come nel mockup */
+      --hero-img-w: max(calc(var(--u) * 1706.88), calc(100cqw - var(--hero-left)));
+    }
+    .soma-hero-content {
+      /* altezza minima: la sezione termina 20 px sotto la mano (782 px a 1920) */
+      min-height: calc(var(--u) * 35 + var(--hero-img-w) / 3.2086);
+    }
+    .soma-hero-title {
+      font-size: calc(var(--u) * 64);
+      line-height: 1.09375;          /* 70 / 64 */
+    }
+    .soma-hero-lead {
+      margin-top: calc(var(--u) * 34);
+      font-size: max(17px, calc(var(--u) * 20));
+      line-height: 1.5;
+    }
+    .soma-hero-cta {
+      margin-top: calc(var(--u) * 79);
+    }
+    .soma-hero-media {
+      position: absolute;
+      top: calc(215px + var(--u) * 15); /* 230 px a 1920 */
+      left: var(--hero-left);
+      width: var(--hero-img-w);
+      height: auto;
+      margin-top: 0;
+    }
+    .soma-hero-media img {
+      position: static;
+      width: 100%;
+    }
+  }
+
+  /*
+    Titoli e testi di sezione (misurati sui mockup).
+    Mobile: titolo 28/32, testo 16/24. Desktop: titolo 36/46, testo 17/29.
+  */
+  .soma-h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(22px, 6.965vw, 28px); /* 28 px a 402, scala sotto per evitare righe orfane */
+    line-height: 1.143;
+  }
+  .soma-body {
+    font-size: 16px;
+    line-height: 24px;
+    color: rgb(20 55 107 / 0.7);
+  }
+  @media (width >= 64rem) {
+    .soma-h2 {
+      font-size: 36px;
+      line-height: 46px;
+    }
+    .soma-body {
+      font-size: 17px;
+      line-height: 29px;
+    }
+  }
+
+  /* Etichetta in vetro sopra le immagini ("Occhi · sostituibili") */
+  .soma-glass-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding-inline: 15px;
+    border-radius: 12px;
+    background-color: rgb(255 255 255 / 0.75);
+    border: 1px solid rgb(255 255 255 / 0.9);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    box-shadow: var(--shadow-soma-card);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  @media (width >= 64rem) {
+    .soma-glass-label {
+      width: 300px;
+      height: 60px;
+      border-radius: 14px;
+      font-size: 15px;
+    }
+  }
+
+  /* Card in vetro dei vantaggi (solo mobile: su desktop i vantaggi sono colonne senza card) */
+  .soma-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px;
+    border-radius: 16px;
+    background-color: rgb(255 255 255 / 0.8);
+    border: 1px solid rgb(255 255 255 / 0.9);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    box-shadow: var(--shadow-soma-card);
+  }
+  @media (width >= 64rem) {
+    .soma-feature {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      border: 0;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      box-shadow: none;
+      text-align: center;
+    }
+  }
+
+  /*
+    Sfondo sfumato della hero ricostruito in CSS (nel mockup è un'immagine
+    piatta senza contenuto: asset_012.png).
+  */
+  .soma-hero-bg {
+    background-color: #E7EEF6;
+    background-image:
+      radial-gradient(ellipse 22% 30% at 14% 16%, rgb(212 238 248 / 0.9), transparent 70%),
+      radial-gradient(ellipse 30% 42% at 78% 50%, rgb(156 200 230 / 0.55), transparent 70%),
+      radial-gradient(ellipse 18% 28% at 6% 92%, rgb(156 200 230 / 0.4), transparent 70%),
+      radial-gradient(ellipse 22% 30% at 47% 95%, rgb(245 248 251 / 0.9), transparent 70%),
+      radial-gradient(ellipse 20% 24% at 60% 6%, rgb(212 238 248 / 0.7), transparent 70%);
   }
 }
