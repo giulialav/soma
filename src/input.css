@@ -292,6 +292,216 @@
       radial-gradient(ellipse 22% 30% at 47% 95%, rgb(245 248 251 / 0.9), transparent 70%),
       radial-gradient(ellipse 20% 24% at 60% 6%, rgb(212 238 248 / 0.7), transparent 70%);
   }
+
+  /*
+    Catalogo (catalogo.html) — misure prese dai mockup "Catalogo · Componenti" e
+    "Catalogo · Pacchetti IA" (desktop 1920 px). Il mobile non è disegnato in Figma.
+  */
+  /* Sfondo sfumato in alto (asset_012, 1920×782), che sfuma nel colore della pagina */
+  .soma-catalogo-bg {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 782px;
+    background: url("../assets/img/catalogo/asset_012.png") center top / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+    mask-image: linear-gradient(to bottom, #000 65%, transparent);
+    pointer-events: none;
+  }
+
+  /* Pulsanti piccoli della pagina (hero, card, invito finale): 38 px, raggio 6 */
+  .soma-btn-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding-inline: 18px;
+    border: 1.5px solid var(--color-notte);
+    border-radius: 6px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .soma-btn-sm-primary {
+    background-color: var(--color-notte);
+    color: var(--color-porcellana);
+  }
+  .soma-btn-sm-primary:hover {
+    background-color: #0e2a54;
+  }
+  .soma-btn-sm-outline {
+    background-color: #fff;
+    color: var(--color-notte);
+  }
+  .soma-btn-sm-outline:hover {
+    background-color: var(--color-ghiaccio);
+  }
+
+  /* Pillola: tab di categoria, filtri "Funzione" e filtri attivi */
+  .soma-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding-inline: 13px;
+    border: 1.5px solid var(--color-cielo);
+    border-radius: 999px;
+    background-color: #fff;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .soma-pill[aria-pressed="true"],
+  .soma-pill[aria-selected="true"] {
+    background-color: var(--color-notte);
+    border-color: var(--color-notte);
+    color: var(--color-porcellana);
+  }
+
+  /* Casella "Parte del corpo": nome a sinistra, quantità a destra */
+  .soma-filter-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 34px;
+    padding-inline: 11px;
+    border: 1.5px solid var(--color-cielo);
+    border-radius: 6px;
+    background-color: #fff;
+    font-size: 12px;
+  }
+  .soma-filter-box[aria-pressed="true"] {
+    background-color: var(--color-notte);
+    border-color: var(--color-notte);
+    color: var(--color-porcellana);
+  }
+  .soma-filter-box span:last-child {
+    font-size: 9px;
+    opacity: 0.7;
+  }
+
+  /* Interruttore (Con pacchetto IA incluso, ecc.): 32×18 */
+  .soma-switch {
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 32px;
+    height: 18px;
+    border: 1.5px solid var(--color-cielo);
+    border-radius: 999px;
+    background-color: var(--color-acqua);
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+  .soma-switch::after {
+    content: "";
+    position: absolute;
+    top: 1.5px;
+    left: 1.5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background-color: #fff;
+    transition: transform 0.15s;
+  }
+  .soma-switch:checked {
+    background-color: var(--color-notte);
+    border-color: var(--color-notte);
+  }
+  .soma-switch:checked::after {
+    transform: translateX(14px);
+  }
+
+  /* Cursore del prezzo a due maniglie: due input range sovrapposti */
+  .soma-range {
+    position: relative;
+    height: 16px;
+  }
+  .soma-range::before {
+    content: "";
+    position: absolute;
+    inset: 7px 7px auto;
+    height: 2px;
+    background-color: var(--color-cielo);
+  }
+  .soma-range input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    appearance: none;
+    background: none;
+    pointer-events: none;
+  }
+  .soma-range input::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background-color: var(--color-notte);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .soma-range input::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--color-notte);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  /* Card prodotto: 356 px a 1920, immagine 356×200 (asset 712×400, 2x) */
+  .soma-product-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #fff;
+    border-radius: 12px;
+    background-color: rgb(255 255 255 / 0.75);
+    box-shadow: var(--shadow-soma-card);
+  }
+  .soma-product-card > img,
+  .soma-product-card > .soma-product-media {
+    aspect-ratio: 356 / 200;
+    width: 100%;
+    object-fit: cover;
+  }
+  /* Mano M1: ritaglio della mano dall'immagine della hero (asset_042) */
+  .soma-product-media {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(170deg, #eef3f8, #d9e4ee);
+  }
+  .soma-product-media img {
+    position: absolute;
+    top: -26%;
+    left: -95%;
+    width: 200%;
+    max-width: none;
+  }
+
+  /* Pagine della paginazione: 34×34 */
+  .soma-page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid var(--color-ghiaccio);
+    border-radius: 6px;
+    background-color: #fff;
+    font-size: 12px;
+  }
+  .soma-page[aria-current="page"] {
+    background-color: var(--color-notte);
+    border-color: var(--color-notte);
+    color: var(--color-porcellana);
+    font-weight: 700;
+  }
+  .soma-page[aria-disabled="true"] {
+    opacity: 0.5;
+  }
 }
 /* Mano della hero: parte spostata verso il bordo e si avvicina al pulsante scorrendo.
    --hero-p va da 0 (pagina in cima) a 1 (calcolata da js/hero-scroll.js) */
