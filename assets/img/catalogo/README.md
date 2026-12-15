@@ -6,7 +6,7 @@ Immagini usate in `catalogo.html`. I nomi `asset_NNN` sono quelli dell'archivio 
 |---|---|---|
 | `asset_012.png` | Sfondo sfumato in alto (1920 × 782) | In CSS: `.soma-catalogo-bg` |
 | `asset_042.png` | Hero: occhi + mano (1720 × 680, trasparente) | Usata anche come ritaglio per la card **Mano M1** (`.soma-product-media`) |
-| `asset_014.png` | Sfondo della fascia "Non sai da dove iniziare?" (1920 × 296) | |
+| `asset_014.png` | Non usata | Sfondo della fascia "Non sai da dove iniziare?" del mockup (1920 × 296). Per ora fascia e footer sono quelli condivisi della Home |
 | `asset_033.jpg` | Card **Occhi V1** | 2304 × 1728, ritagliata con `object-cover` |
 | `asset_044.png` | Card **Piede P1** | 712 × 400 (2x della card), angoli superiori già arrotondati |
 | `asset_046.png` | Card **Naso N1** | 712 × 400 |

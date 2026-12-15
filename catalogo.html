@@ -15,15 +15,18 @@
   <!-- Sfondo sfumato in alto — asset_012 (1920×782) -->
   <div class="soma-catalogo-bg" aria-hidden="true"></div>
 
-  <!-- Header — uguale alla Home, con "Catalogo" come pagina attiva -->
-  <header class="absolute inset-x-0 top-0 z-30 pt-4 lg:pt-10">
+  <!--
+    Header — Figma: "Header" 439:1136 (desktop), header glass del frame 452:786 (mobile).
+    Desktop: barra 1565×50, raggio 15, fondo Porcellana. Mobile: vetro 370×56, raggio 16.
+  -->
+  <header class="fixed inset-x-0 top-0 z-30 pt-4 lg:pt-10">
     <nav aria-label="Navigazione principale" class="soma-shell soma-glass relative rounded-2xl lg:rounded-[15px] lg:border-0 lg:bg-porcellana lg:backdrop-blur-none">
       <div class="flex h-14 items-center justify-between pl-5 pr-[21px] lg:h-[50px] lg:px-[22px]">
         <a href="index.html" class="font-display text-[23px] leading-none font-bold lg:text-[21px]" aria-label="SOMA, vai alla Home">SOMA</a>
 
         <!-- Menu desktop -->
         <ul class="hidden items-center gap-9 text-[13px] text-notte/70 lg:flex">
-          <li><a href="catalogo.html" class="font-display font-bold text-notte" aria-current="page">Catalogo</a></li>
+          <li><a href="catalogo.html" class="hover:text-notte">Catalogo</a></li>
           <li><a href="come-funziona.html" class="hover:text-notte">Come funziona</a></li>
           <li><a href="about.html" class="hover:text-notte">About us</a></li>
           <li><a href="contatti.html" class="hover:text-notte">Contatti</a></li>
@@ -57,9 +60,12 @@
         </div>
       </div>
 
-      <!-- Menu mobile aperto: NON presente nei mockup Figma (vedi HANDOFF_HOME.md §8) -->
+      <!--
+        Menu mobile aperto: NON presente nei mockup Figma. Versione minima con le stesse
+        voci del menu desktop, da sostituire quando il design sarà disponibile.
+      -->
       <ul id="menu-mobile" class="space-y-1 border-t border-white/90 px-5 pt-2 pb-4 text-[15px] lg:hidden" hidden>
-        <li><a href="catalogo.html" class="block py-2 font-bold" aria-current="page">Catalogo</a></li>
+        <li><a href="catalogo.html" class="block py-2">Catalogo</a></li>
         <li><a href="come-funziona.html" class="block py-2">Come funziona</a></li>
         <li><a href="about.html" class="block py-2">About us</a></li>
         <li><a href="contatti.html" class="block py-2">Contatti</a></li>
@@ -103,7 +109,7 @@
     <!--
       Catalogo: filtri a sinistra (351 px), prodotti a destra; spazio fra le colonne 81 px.
     -->
-    <div class="soma-shell relative mt-10 pb-16 lg:mt-[92px] lg:pb-[68px] lg:grid lg:grid-cols-[minmax(260px,351px)_1fr] lg:gap-x-[clamp(32px,4.2vw,81px)]">
+    <div class="soma-shell relative mt-10 lg:mt-[92px] lg:grid lg:grid-cols-[minmax(260px,351px)_1fr] lg:gap-x-[clamp(32px,4.2vw,81px)]">
 
       <!-- Su mobile i filtri si aprono con un pulsante (il mobile non è disegnato in Figma) -->
       <button type="button" class="soma-btn-sm soma-btn-sm-outline mb-6 w-full lg:hidden" aria-expanded="false" aria-controls="filtri" data-filters-toggle>Mostra i filtri</button>
@@ -415,80 +421,62 @@
     </div>
   </main>
 
-  <!--
-    Invito finale + footer — come nel mockup del catalogo.
-    Sfondo della fascia: asset_014 (1920×296). Nota: il footer della Home è ancora la versione base.
-  -->
-  <div class="relative bg-[url(../assets/img/catalogo/asset_014.png)] bg-cover bg-top">
-    <section class="soma-shell flex flex-col gap-6 border-b border-cielo/60 px-[22px] pt-10 pb-9 lg:flex-row lg:pt-[37px] lg:items-center lg:justify-between" aria-labelledby="cta-titolo">
-      <div class="lg:max-w-[640px]">
-        <h2 id="cta-titolo" class="text-[24px] leading-[30px]">Non sai da dove iniziare?</h2>
-        <p class="mt-1 text-[15px] leading-[18px] text-notte/80">Ti spieghiamo come funziona SOMA, passo dopo passo. Puoi chiedere al chatbot o parlare con una persona.</p>
-      </div>
-      <div class="flex flex-wrap gap-[11px]">
-        <a href="come-funziona.html" class="soma-btn-sm soma-btn-sm-primary w-[117px]">Leggi la guida</a>
-        <a href="contatti.html" class="soma-btn-sm soma-btn-sm-outline w-[164px]">Parla con un operatore</a>
-      </div>
-    </section>
+  <div class="mt-20 bg-linear-to-b from-base-100 to-base-300 lg:mt-32">
 
-    <footer class="pt-9 pb-10">
-      <div class="soma-shell rounded-[16px] bg-porcellana/80 px-[22px] pt-[28px] pb-4">
-        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1fr_317px_317px_174px]">
-          <div>
-            <p class="font-display text-[21px] leading-none font-bold">SOMA</p>
-            <p class="mt-4 text-[12px] text-notte/80">Componenti robotici intelligenti per la vita di ogni giorno.</p>
-          </div>
-          <div>
-            <h2 class="text-[13px]">Menù</h2>
-            <ul class="mt-3 space-y-[6px] text-[12px] text-notte/80">
-              <li><a href="catalogo.html" class="hover:text-notte">Catalogo</a></li>
-              <li><a href="come-funziona.html" class="hover:text-notte">Come funziona</a></li>
-              <li><a href="about.html" class="hover:text-notte">About us</a></li>
-              <li><a href="contatti.html" class="hover:text-notte">Contatti e FAQ</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2 class="text-[13px]">Contatti</h2>
-            <ul class="mt-3 space-y-[6px] text-[12px] text-notte/80">
-              <li>info@soma.it</li>
-              <li>+39 000 000 0000</li>
-              <li>Via Esempio 00, Milano</li>
-              <li>Lun–Ven · 9:00–18:00</li>
-            </ul>
-          </div>
-          <div>
-            <h2 class="text-[13px]">Seguici</h2>
-            <!-- I profili social non esistono: i link sono segnaposto -->
-            <ul class="mt-3 flex gap-[10px]">
-              <li>
-                <a href="#" class="flex size-[36px] items-center justify-center rounded-[8px] border-[1.5px] border-notte" aria-label="Instagram">
-                  <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
-                </a>
-              </li>
-              <li>
-                <a href="#" class="flex size-[36px] items-center justify-center rounded-[8px] border-[1.5px] border-notte" aria-label="Facebook">
-                  <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                </a>
-              </li>
-              <li>
-                <a href="#" class="flex size-[36px] items-center justify-center rounded-[8px] border-[1.5px] border-notte" aria-label="LinkedIn">
-                  <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                </a>
-              </li>
-              <li>
-                <a href="#" class="flex size-[36px] items-center justify-center rounded-[8px] border-[1.5px] border-notte" aria-label="YouTube">
-                  <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="mt-5 flex flex-col gap-2 border-t border-notte/40 pt-[18px] text-[10px] text-notte/80 sm:flex-row sm:justify-between">
-          <p>© 2050 SOMA · A smart-limb project</p>
-          <p><a href="#" class="hover:text-notte">Privacy</a> · <a href="#" class="hover:text-notte">Termini</a> · <a href="#" class="hover:text-notte">Accessibilità</a></p>
-        </div>
+  <section class="mx-auto flex max-w-[1565px] flex-col gap-6 px-6 pt-12 pb-8 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:pt-10" aria-labelledby="cta-titolo">
+    <div class="lg:max-w-[560px]">
+      <h2 id="cta-titolo" class="text-2xl lg:text-xl">
+        <span class="lg:hidden">Pronto a iniziare?</span>
+        <span class="hidden lg:inline">Non sai da dove iniziare?</span>
+      </h2>
+      <p class="mt-3 text-notte/70 lg:mt-2 lg:text-sm">
+        <span class="lg:hidden">Scegli il tuo primo componente dal catalogo o parla con una persona.</span>
+        <span class="hidden lg:inline">Ti spieghiamo come funziona SOMA, passo dopo passo. Puoi chiedere al chatbot o parlare con una persona.</span>
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3 lg:flex-row">
+      <a href="catalogo.html" class="btn btn-primary w-full lg:hidden">Vai al catalogo</a>
+      <a href="come-funziona.html" class="btn btn-primary hidden lg:inline-flex">Leggi la guida</a>
+
+      <a href="contatti.html" class="btn btn-outline btn-primary w-full bg-white hover:bg-primary hover:text-primary-content lg:hidden">Parla con una persona</a>
+      <a href="contatti.html" class="btn btn-outline btn-primary hidden bg-white hover:bg-primary hover:text-primary-content lg:inline-flex">Parla con un operatore</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="px-4 pb-10">
+  <div class="mx-auto max-w-[1565px] rounded-2xl bg-base-100 px-5 py-8">
+    <div class="grid gap-8 lg:grid-cols-4">
+      <div>
+        <p class="font-display text-xl font-bold">SOMA</p>
+        <p class="mt-3 text-sm">Componenti robotici intelligenti per la vita di ogni giorno.</p>
       </div>
-    </footer>
+      <div>
+        <h2 class="font-bold">Menù</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="catalogo.html">Catalogo</a></li>
+          <li><a href="come-funziona.html">Come funziona</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contatti.html">Contatti e FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-bold">Contatti</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li>info@soma.it</li>
+          <li>+39 000 000 0000</li>
+          <li>Via Esempio 00, Milano</li>
+          <li>Lun–Ven · 9:00–18:00</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-bold">Seguici</h2>
+      </div>
+    </div>
+    <p class="mt-8 border-t border-secondary pt-4 text-xs">© 2050 SOMA · A smart-limb project</p>
   </div>
+</footer>
 </body>
 </html>
