@@ -290,3 +290,22 @@
       radial-gradient(ellipse 20% 24% at 60% 6%, rgb(212 238 248 / 0.7), transparent 70%);
   }
 }
+/* Mano della hero: parte spostata verso il bordo e si avvicina al pulsante scorrendo.
+   --hero-p va da 0 (pagina in cima) a 1 (calcolata da js/hero-scroll.js) */
+@layer components {
+.soma-hero-mano {
+  transform:
+    translate3d(
+      calc(14% - var(--hero-p, 0) * 10%),
+      calc(4% - var(--hero-p, 0) * 7%),
+      0
+    )
+    scale(calc(0.85 + var(--hero-p, 0) * 0.19));
+  transform-origin: right center;
+  will-change: transform;
+}
+
+  @media (prefers-reduced-motion: reduce) {
+    .soma-hero-mano { transform: none; }
+  }
+}
