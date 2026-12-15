@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="soma">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOMA · Come funziona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dist/output.css">
+<script src="js/menu.js" defer></script>
+</head>
+<body>
+  <!--
+    Header — Figma: "Header" 439:1136 (desktop), header glass del frame 452:786 (mobile).
+    Desktop: barra 1565×50, raggio 15, fondo Porcellana. Mobile: vetro 370×56, raggio 16.
+  -->
+  <header class="fixed inset-x-0 top-0 z-30 pt-4 lg:pt-10">
+    <nav aria-label="Navigazione principale" class="soma-shell soma-glass relative rounded-2xl lg:rounded-[15px] lg:border-0 lg:bg-porcellana lg:backdrop-blur-none">
+      <div class="flex h-14 items-center justify-between pl-5 pr-[21px] lg:h-[50px] lg:px-[22px]">
+        <a href="index.html" class="font-display text-[23px] leading-none font-bold lg:text-[21px]" aria-label="SOMA, vai alla Home">SOMA</a>
+
+        <!-- Menu desktop -->
+        <ul class="hidden items-center gap-9 text-[13px] text-notte/70 lg:flex">
+          <li><a href="catalogo.html" class="hover:text-notte">Catalogo</a></li>
+          <li><a href="come-funziona.html" class="hover:text-notte">Come funziona</a></li>
+          <li><a href="about.html" class="hover:text-notte">About us</a></li>
+          <li><a href="contatti.html" class="hover:text-notte">Contatti</a></li>
+          <li>
+            <a href="carrello.html" class="flex items-center gap-1 font-display font-bold text-notte">
+              <svg class="size-[17px]" viewBox="295 82 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M301 84L298 88V102C298 102.53 298.211 103.039 298.586 103.414C298.961 103.789 299.47 104 300 104H314C314.53 104 315.039 103.789 315.414 103.414C315.789 103.039 316 102.53 316 102V88L313 84H301Z"/>
+                <path d="M298 88H316"/>
+                <path d="M311 92C311 93.0609 310.579 94.0783 309.828 94.8284C309.078 95.5786 308.061 96 307 96C305.939 96 304.922 95.5786 304.172 94.8284C303.421 94.0783 303 93.0609 303 92"/>
+              </svg>
+              Carrello
+            </a>
+          </li>
+        </ul>
+
+        <!-- Azioni mobile: carrello con contatore e pulsante menu -->
+        <div class="flex items-center gap-[19px] lg:hidden">
+          <a href="carrello.html" class="relative block size-6" aria-label="Carrello, 0 articoli">
+            <svg class="size-6" viewBox="295 82 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M301 84L298 88V102C298 102.53 298.211 103.039 298.586 103.414C298.961 103.789 299.47 104 300 104H314C314.53 104 315.039 103.789 315.414 103.414C315.789 103.039 316 102.53 316 102V88L313 84H301Z"/>
+              <path d="M298 88H316"/>
+              <path d="M311 92C311 93.0609 310.579 94.0783 309.828 94.8284C309.078 95.5786 308.061 96 307 96C305.939 96 304.922 95.5786 304.172 94.8284C303.421 94.0783 303 93.0609 303 92"/>
+            </svg>
+            <span class="absolute -top-1.5 left-4 flex h-[15px] min-w-[17px] items-center justify-center rounded-full bg-notte px-1 text-[10px] leading-none font-bold text-white" aria-hidden="true">0</span>
+          </a>
+          <button type="button" class="flex size-[26px] items-center justify-center" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu" data-menu-toggle>
+            <svg class="size-[26px]" viewBox="343 79 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M347.333 86.583H364.666M347.333 91.9997H364.666M347.333 97.4163H364.666"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!--
+        Menu mobile aperto: NON presente nei mockup Figma. Versione minima con le stesse
+        voci del menu desktop, da sostituire quando il design sarà disponibile.
+      -->
+      <ul id="menu-mobile" class="space-y-1 border-t border-white/90 px-5 pt-2 pb-4 text-[15px] lg:hidden" hidden>
+        <li><a href="catalogo.html" class="block py-2">Catalogo</a></li>
+        <li><a href="come-funziona.html" class="block py-2">Come funziona</a></li>
+        <li><a href="about.html" class="block py-2">About us</a></li>
+        <li><a href="contatti.html" class="block py-2">Contatti</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN: cambia solo il contenuto qui dentro. pt-28 lg:pt-36 lascia spazio sotto la nav fissa -->
+  <main class="mx-auto max-w-[1565px] px-5 pt-28 pb-12 lg:pt-36">
+
+<!-- INTRO -->
+<section class="relative isolate text-center">
+  <span class="absolute right-[10%] top-0 -z-10 hidden size-72 rounded-full bg-secondary/40 blur-3xl lg:block" aria-hidden="true"></span>
+  <p class="text-left text-sm"><a href="index.html">Home</a> / Come funziona</p>
+  <p class="mt-10 text-xs tracking-widest text-primary/60 lg:hidden">GUIDA AI COMPONENTI</p>
+  <h1 class="mx-auto mt-3 max-w-3xl font-display text-4xl font-bold text-primary lg:mt-10 lg:text-5xl">
+    Come funzionano i componenti, in poche parole.
+  </h1>
+  <p class="mx-auto mt-6 max-w-md text-primary/70">
+    Scorri lungo la linea per scoprire come si compra, si monta e si fa crescere un componente.
+  </p>
+  <svg class="mx-auto mt-6 size-6 lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+  </svg>
+</section>
+
+<!--
+  I 5 PASSI
+  Mobile: la linea sta a sinistra, sotto i numeri.
+  Desktop: la linea sta al centro e testo e foto si alternano ai lati.
+  Nei passi pari la foto va a sinistra con lg:order-first.
+-->
+<ol class="relative mt-16 space-y-16 lg:mt-32 lg:space-y-32">
+  <span class="absolute inset-y-0 left-1/2 hidden w-px bg-secondary lg:block" aria-hidden="true"></span>
+
+  <!-- Passo 1 -->
+  <li class="relative grid gap-6 pl-12 lg:grid-cols-2 lg:items-center lg:gap-32 lg:pl-0">
+    <span class="absolute top-7 -bottom-16 left-[13px] w-0.5 bg-secondary lg:hidden" aria-hidden="true"></span>
+    <span class="absolute left-0 top-0 flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-4 ring-base-100 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">1</span>
+    <div>
+      <p class="text-xs font-bold tracking-widest text-primary/55">PASSO 1 DI 5</p>
+      <h2 class="mt-2 text-2xl lg:text-3xl">Ogni componente è un pezzo unico e indipendente.</h2>
+      <p class="mt-3 text-primary/70">Mano, testa, occhi o bocca: puoi acquistare anche un singolo componente, senza dover comprare un robot intero.</p>
+    </div>
+    <img class="aspect-[16/10] w-full rounded-2xl object-cover shadow-lg shadow-primary/10" src="img/asset_097.jpg" alt="Una mano e una testa robotiche usano un computer portatile su una scrivania">
+  </li>
+
+  <!-- Passo 2: con mano e braccio che si attaccano -->
+  <li class="relative grid gap-6 pl-12 lg:grid-cols-2 lg:items-center lg:gap-32 lg:pl-0">
+    <span class="absolute top-7 -bottom-16 left-[13px] w-0.5 bg-secondary lg:hidden" aria-hidden="true"></span>
+    <span class="absolute left-0 top-0 flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-4 ring-base-100 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">2</span>
+    <div class="group">
+      <p class="text-xs font-bold tracking-widest text-primary/55">PASSO 2 DI 5</p>
+      <h2 class="mt-2 text-2xl lg:text-3xl">Si stacca e si attacca.</h2>
+      <p class="mt-3 text-primary/70">Ogni pezzo è dotato di un anello magnetico che permette di unirlo agli altri senza strumenti e rimuoverlo facilmente quando vuoi.</p>
+
+      <!-- Prova: quando il toggle è acceso, mano e braccio si avvicinano -->
+      <div class="mt-6 flex gap-3 lg:max-w-sm">
+        <div class="flex-1 rounded-xl bg-white/80 p-3 text-center transition-transform duration-500 group-has-checked:translate-x-2">
+          <img class="mx-auto h-14 object-contain" src="img/asset_101.png" alt="">
+          <p class="mt-1 text-sm font-bold">Mano</p>
+        </div>
+        <div class="flex-1 rounded-xl bg-white/80 p-3 text-center transition-transform duration-500 group-has-checked:-translate-x-2">
+          <img class="mx-auto h-14 object-contain" src="img/asset_102.png" alt="">
+          <p class="mt-1 text-sm font-bold">Braccio</p>
+        </div>
+      </div>
+      <label class="mt-4 flex w-fit cursor-pointer items-center gap-3 text-sm font-bold">
+        Attacca
+        <input type="checkbox" class="toggle toggle-primary toggle-sm">
+      </label>
+    </div>
+    <img class="aspect-[16/10] w-full rounded-2xl object-cover shadow-lg shadow-primary/10 lg:order-first" src="img/asset_096.jpg" alt="Una mano robotica staccata dal suo braccio, con l'anello magnetico in vista">
+  </li>
+
+  <!-- Passo 3 -->
+  <li class="relative grid gap-6 pl-12 lg:grid-cols-2 lg:items-center lg:gap-32 lg:pl-0">
+    <span class="absolute top-7 -bottom-16 left-[13px] w-0.5 bg-secondary lg:hidden" aria-hidden="true"></span>
+    <span class="absolute left-0 top-0 flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-4 ring-base-100 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">3</span>
+    <div>
+      <p class="text-xs font-bold tracking-widest text-primary/55">PASSO 3 DI 5</p>
+      <h2 class="mt-2 text-2xl lg:text-3xl">Il compito lo dà un pacchetto IA.</h2>
+      <p class="mt-3 text-primary/70">Ogni componente ha i suoi pacchetti IA, come cucina o giardinaggio. Si acquistano a parte, anche dopo.</p>
+    </div>
+    <img class="aspect-[16/10] w-full rounded-2xl object-cover shadow-lg shadow-primary/10" src="img/asset_098.jpg" alt="Due persone parlano a un tavolo accanto a un orecchio robotico che traduce">
+  </li>
+
+  <!-- Passo 4 -->
+  <li class="relative grid gap-6 pl-12 lg:grid-cols-2 lg:items-center lg:gap-32 lg:pl-0">
+    <span class="absolute top-7 -bottom-16 left-[13px] w-0.5 bg-secondary lg:hidden" aria-hidden="true"></span>
+    <span class="absolute left-0 top-0 flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-4 ring-base-100 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">4</span>
+    <div>
+      <p class="text-xs font-bold tracking-widest text-primary/55">PASSO 4 DI 5</p>
+      <h2 class="mt-2 text-2xl lg:text-3xl">Ti diciamo se due pezzi vanno d'accordo.</h2>
+      <p class="mt-3 text-primary/70">Prima di pagare, il sito controlla la compatibilità e ti avvisa se due pezzi non funzionano insieme.</p>
+    </div>
+    <img class="aspect-[16/10] w-full rounded-2xl object-cover shadow-lg shadow-primary/10 lg:order-first" src="img/asset_099.jpg" alt="Due mani uniscono due componenti: l'anello si illumina di verde">
+  </li>
+
+  <!-- Passo 5 (l'ultimo: niente linea sotto il numero su mobile) -->
+  <li class="relative grid gap-6 pl-12 lg:grid-cols-2 lg:items-center lg:gap-32 lg:pl-0">
+    <span class="absolute left-0 top-0 flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-4 ring-base-100 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">5</span>
+    <div>
+      <p class="text-xs font-bold tracking-widest text-primary/55">PASSO 5 DI 5</p>
+      <h2 class="mt-2 text-2xl lg:text-3xl">Scegli con calma, non da solo.</h2>
+      <p class="mt-3 text-primary/70">Salva il carrello, condividilo con un familiare o parla con una persona.</p>
+    </div>
+    <img class="aspect-[16/10] w-full rounded-2xl object-cover shadow-lg shadow-primary/10" src="img/asset_100.jpg" alt="Un'operatrice con le cuffie sorride davanti al computer">
+  </li>
+</ol>
+
+  </main>
+
+  <div class="mt-20 bg-linear-to-b from-base-100 to-base-300 lg:mt-32">
+
+  <section class="mx-auto flex max-w-[1565px] flex-col gap-6 px-6 pt-12 pb-8 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:pt-10" aria-labelledby="cta-titolo">
+    <div class="lg:max-w-[560px]">
+      <h2 id="cta-titolo" class="text-2xl lg:text-xl">
+        <span class="lg:hidden">Pronto a iniziare?</span>
+        <span class="hidden lg:inline">Non sai da dove iniziare?</span>
+      </h2>
+      <p class="mt-3 text-notte/70 lg:mt-2 lg:text-sm">
+        <span class="lg:hidden">Scegli il tuo primo componente dal catalogo o parla con una persona.</span>
+        <span class="hidden lg:inline">Ti spieghiamo come funziona SOMA, passo dopo passo. Puoi chiedere al chatbot o parlare con una persona.</span>
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3 lg:flex-row">
+      <a href="catalogo.html" class="btn btn-primary w-full lg:hidden">Vai al catalogo</a>
+      <a href="come-funziona.html" class="btn btn-primary hidden lg:inline-flex">Leggi la guida</a>
+
+      <a href="contatti.html" class="btn btn-outline btn-primary w-full bg-white hover:bg-primary hover:text-primary-content lg:hidden">Parla con una persona</a>
+      <a href="contatti.html" class="btn btn-outline btn-primary hidden bg-white hover:bg-primary hover:text-primary-content lg:inline-flex">Parla con un operatore</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="px-4 pb-10">
+  <div class="mx-auto max-w-[1565px] rounded-2xl bg-base-100 px-5 py-8">
+    <div class="grid gap-8 lg:grid-cols-4">
+      <div>
+        <p class="font-display text-xl font-bold">SOMA</p>
+        <p class="mt-3 text-sm">Componenti robotici intelligenti per la vita di ogni giorno.</p>
+      </div>
+      <div>
+        <h2 class="font-bold">Menù</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="catalogo.html">Catalogo</a></li>
+          <li><a href="come-funziona.html">Come funziona</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contatti.html">Contatti e FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-bold">Contatti</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li>info@soma.it</li>
+          <li>+39 000 000 0000</li>
+          <li>Via Esempio 00, Milano</li>
+          <li>Lun–Ven · 9:00–18:00</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-bold">Seguici</h2>
+      </div>
+    </div>
+    <p class="mt-8 border-t border-secondary pt-4 text-xs">© 2050 SOMA · A smart-limb project</p>
+  </div>
+</footer>
+</body>
+</html>
