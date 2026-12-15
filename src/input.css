@@ -522,3 +522,117 @@
     .soma-hero-mano { transform: none; }
   }
 }
+
+/* =========================================================
+   CONTATTI (contatti.html)
+   Misure prese dai mockup "Contatti Desktop" (1920 px)
+   e "Contatti Mobile" (402 px). Approccio mobile-first:
+   prima le regole per il telefono, poi @media per il desktop.
+   ========================================================= */
+@layer components {
+  /* Riquadro bianco: modulo, card dei contatti, domande frequenti */
+  .soma-box {
+    background-color: #fff;
+    border: 1px solid var(--color-ghiaccio);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-soma-card);
+  }
+ 
+  /* Campi del modulo (input, select, textarea) */
+  .soma-campo {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-cielo);
+    border-radius: 0.5rem;
+    background-color: #fff;
+    font-size: 0.875rem;
+    color: var(--color-notte);
+ 
+    &::placeholder {
+      color: rgb(20 55 107 / 0.6);
+    }
+    &:focus {
+      outline: 2px solid var(--color-notte);
+      outline-offset: 1px;
+    }
+  }
+  /* Menu a tendina: freccia disegnata come nel mockup */
+  select.soma-campo {
+    appearance: none;
+    padding-inline-end: 2.75rem;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314376B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center / 1.25rem;
+  }
+ 
+  /* Quadrato azzurro che contiene un'icona */
+  .soma-icona {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.625rem;
+    background-color: var(--color-ghiaccio);
+ 
+    & svg {
+      width: 1.375rem;
+      height: 1.375rem;
+    }
+  }
+ 
+  /* Domande frequenti: elemento <details> che si apre e si chiude da solo (senza JavaScript) */
+  .soma-faq {
+    & summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1rem;
+      list-style: none;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 700;
+    }
+    & summary::-webkit-details-marker {
+      display: none;
+    }
+    /* freccia a destra: un quadratino con due bordi, ruotato */
+    & summary::after {
+      content: "";
+      flex-shrink: 0;
+      width: 0.625rem;
+      height: 0.625rem;
+      margin-block-start: -0.25rem;
+      border-right: 2px solid;
+      border-bottom: 2px solid;
+      transform: rotate(45deg);
+      transition: transform 0.15s;
+    }
+    & p {
+      padding: 0 1rem 1.25rem;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: rgb(20 55 107 / 0.7);
+    }
+ 
+    @media (width >= 64rem) {
+      & summary {
+        padding: 1.5rem;
+      }
+      & p {
+        padding: 0 1.5rem 1.5rem;
+      }
+    }
+  }
+  /* domanda aperta: bordo blu e freccia verso l'alto */
+  .soma-faq[open] {
+    border-color: var(--color-notte);
+  }
+  .soma-faq[open] summary::after {
+    margin-block-start: 0.25rem;
+    transform: rotate(-135deg);
+  }
+}
+ 
