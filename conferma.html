@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="soma">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOMA · Ordine confermato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dist/output.css">
+  <link rel="stylesheet" href="css/carrello.css">
+<script src="js/menu.js" defer></script>
+</head>
+<body>
+  <!--
+    Header — Figma: "Header" 439:1136 (desktop), header glass del frame 452:786 (mobile).
+    Desktop: barra 1565×50, raggio 15, fondo Porcellana. Mobile: vetro 370×56, raggio 16.
+  -->
+  <header class="fixed inset-x-0 top-0 z-30 pt-4 lg:pt-10">
+    <nav aria-label="Navigazione principale" class="soma-shell soma-glass relative rounded-2xl lg:rounded-[15px] lg:border-0 lg:bg-porcellana lg:backdrop-blur-none">
+      <div class="flex h-14 items-center justify-between pl-5 pr-[21px] lg:h-[50px] lg:px-[22px]">
+        <a href="index.html" class="font-display text-[23px] leading-none font-bold lg:text-[21px]" aria-label="SOMA, vai alla Home">SOMA</a>
+
+        <!-- Menu desktop -->
+        <ul class="hidden items-center gap-9 text-[13px] text-notte/70 lg:flex">
+          <li><a href="catalogo.html" class="hover:text-notte">Catalogo</a></li>
+          <li><a href="come-funziona.html" class="hover:text-notte">Come funziona</a></li>
+          <li><a href="about.html" class="hover:text-notte">About us</a></li>
+          <li><a href="contatti.html" class="hover:text-notte">Contatti</a></li>
+          <li>
+            <a href="carrello.html" class="flex items-center gap-1 font-display font-bold text-notte">
+              <svg class="size-[17px]" viewBox="295 82 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M301 84L298 88V102C298 102.53 298.211 103.039 298.586 103.414C298.961 103.789 299.47 104 300 104H314C314.53 104 315.039 103.789 315.414 103.414C315.789 103.039 316 102.53 316 102V88L313 84H301Z"/>
+                <path d="M298 88H316"/>
+                <path d="M311 92C311 93.0609 310.579 94.0783 309.828 94.8284C309.078 95.5786 308.061 96 307 96C305.939 96 304.922 95.5786 304.172 94.8284C303.421 94.0783 303 93.0609 303 92"/>
+              </svg>
+              Carrello
+            </a>
+          </li>
+        </ul>
+
+        <!-- Azioni mobile: carrello con contatore e pulsante menu -->
+        <div class="flex items-center gap-[19px] lg:hidden">
+          <a href="carrello.html" class="relative block size-6" aria-label="Carrello, 0 articoli">
+            <svg class="size-6" viewBox="295 82 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M301 84L298 88V102C298 102.53 298.211 103.039 298.586 103.414C298.961 103.789 299.47 104 300 104H314C314.53 104 315.039 103.789 315.414 103.414C315.789 103.039 316 102.53 316 102V88L313 84H301Z"/>
+              <path d="M298 88H316"/>
+              <path d="M311 92C311 93.0609 310.579 94.0783 309.828 94.8284C309.078 95.5786 308.061 96 307 96C305.939 96 304.922 95.5786 304.172 94.8284C303.421 94.0783 303 93.0609 303 92"/>
+            </svg>
+            <span class="absolute -top-1.5 left-4 flex h-[15px] min-w-[17px] items-center justify-center rounded-full bg-notte px-1 text-[10px] leading-none font-bold text-white" aria-hidden="true">0</span>
+          </a>
+          <button type="button" class="flex size-[26px] items-center justify-center" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu" data-menu-toggle>
+            <svg class="size-[26px]" viewBox="343 79 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M347.333 86.583H364.666M347.333 91.9997H364.666M347.333 97.4163H364.666"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!--
+        Menu mobile aperto: NON presente nei mockup Figma. Versione minima con le stesse
+        voci del menu desktop, da sostituire quando il design sarà disponibile.
+      -->
+      <ul id="menu-mobile" class="space-y-1 border-t border-white/90 px-5 pt-2 pb-4 text-[15px] lg:hidden" hidden>
+        <li><a href="catalogo.html" class="block py-2">Catalogo</a></li>
+        <li><a href="come-funziona.html" class="block py-2">Come funziona</a></li>
+        <li><a href="about.html" class="block py-2">About us</a></li>
+        <li><a href="contatti.html" class="block py-2">Contatti</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN: cambia solo il contenuto qui dentro. pt-28 lg:pt-36 lascia spazio sotto la nav fissa -->
+  <main class="mx-auto max-w-[1565px] px-5 pt-28 pb-12 lg:pt-36">
+
+<!-- Sfondo sfumato in alto (mockup: 402×363 mobile, 1920×520 desktop) -->
+<picture>
+  <source media="(min-width: 64rem)" srcset="img/asset_018-carrello.jpg">
+  <img class="pointer-events-none absolute inset-x-0 top-0 h-[311px] w-full object-cover object-bottom lg:h-[520px] lg:object-fill" src="img/asset_090.jpg" alt="">
+</picture>
+
+<!-- Da 1605px in su il contenuto è largo 1565px come nel mockup -->
+<div class="relative min-[1605px]:-mx-5">
+<!-- Testata: su mobile stepper sopra al titolo, su desktop stepper a destra del titolo -->
+<div class="grid lg:grid-cols-[1fr_auto] lg:items-start">
+  <nav class="-mt-[11px] lg:col-start-2 lg:row-start-2 lg:mt-0 lg:mt-[26px]" aria-label="Avanzamento">
+    <ol class="flex w-full items-start lg:w-[474px]" aria-label="Fasi dell'acquisto">
+      <li class="flex w-11 justify-center lg:w-[54px]"><span class="sr-only">Passo 1 di 4 (completato): </span><span class="flex flex-col items-center"><svg class="size-7 text-primary shrink-0" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="currentColor"/><path d="M8 14.3l4 4 8-8.6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mt-1.5 block text-center text-[11.5px] leading-[15px] whitespace-nowrap lg:mt-[8px] lg:text-[11.5px] text-primary/65 lg:text-primary">Carrello</span></span></li>
+      <li class="-mx-[7px] mt-[13px] h-0.5 flex-1 bg-primary lg:-mx-[9px]" aria-hidden="true"></li>
+      <li class="flex w-11 justify-center lg:w-[54px]"><span class="sr-only">Passo 2 di 4 (completato): </span><span class="flex flex-col items-center"><svg class="size-7 text-primary shrink-0" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="currentColor"/><path d="M8 14.3l4 4 8-8.6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mt-1.5 block text-center text-[11.5px] leading-[15px] whitespace-nowrap lg:mt-[8px] lg:text-[11.5px] text-primary/65 lg:text-primary">Spedizione</span></span></li>
+      <li class="-mx-[7px] mt-[13px] h-0.5 flex-1 bg-primary lg:-mx-[9px]" aria-hidden="true"></li>
+      <li class="flex w-11 justify-center lg:w-[54px]"><span class="sr-only">Passo 3 di 4 (completato): </span><span class="flex flex-col items-center"><svg class="size-7 text-primary shrink-0" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="currentColor"/><path d="M8 14.3l4 4 8-8.6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mt-1.5 block text-center text-[11.5px] leading-[15px] whitespace-nowrap lg:mt-[8px] lg:text-[11.5px] text-primary/65 lg:text-primary">Pagamento</span></span></li>
+      <li class="-mx-[7px] mt-[13px] h-0.5 flex-1 bg-primary lg:-mx-[9px]" aria-hidden="true"></li>
+      <li class="flex w-11 justify-center lg:w-[54px]" aria-current="step"><span class="sr-only">Passo 4 di 4 (completato): </span><span class="flex flex-col items-center"><svg class="size-7 text-primary shrink-0" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="currentColor"/><path d="M8 14.3l4 4 8-8.6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mt-1.5 block text-center text-[11.5px] leading-[15px] whitespace-nowrap lg:mt-[8px] lg:text-[11.5px] text-primary/65 lg:text-primary font-bold lg:font-normal">Conferma</span></span></li>
+    </ol>
+  </nav>
+  <p class="mt-[30px] text-xs leading-4 text-primary/60 lg:col-start-1 lg:row-start-1 lg:-mt-6 lg:text-[10px] lg:leading-[13px] lg:text-primary/70"><a href="index.html" class="hover:text-primary">Home</a> / <a href="carrello.html" class="hover:text-primary">Carrello</a> / <span aria-current="page">Conferma</span></p>
+  <div class="lg:col-start-1 lg:row-start-2 ">
+    <h1 class="mt-3 text-[34px] leading-[1.28] tracking-[-0.01em] lg:mt-0 lg:text-[44px] lg:leading-[56px] lg:tracking-normal lg:sr-only">Ordine confermato</h1>
+    <p class="mt-3 text-[15px] leading-5 text-primary/75 lg:mt-[12px] lg:text-[15px] lg:leading-5 lg:text-primary/70 lg:sr-only">Il tuo ordine è stato ricevuto.</p>
+  </div>
+</div>
+
+<div class="mt-[48px] flex flex-col gap-[14px] lg:mt-[-11px] lg:grid lg:grid-cols-[860fr_620fr] lg:gap-x-[85px] lg:gap-y-0">
+
+  <!-- Grazie: card su mobile, al centro senza card su desktop -->
+  <section class="rounded-2xl border border-primary/[0.07] bg-white px-4 py-[18px] shadow-[0_6px_20px_rgba(20,55,107,0.06)] lg:border-base-300 lg:shadow-none flex flex-col items-center gap-3 pt-6 pb-5 text-center lg:col-span-2 lg:gap-0 lg:border-0 lg:bg-transparent lg:p-0" aria-labelledby="grazie-titolo">
+    <svg class="size-[72px] lg:size-[104px]" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="51.25" fill="none" stroke="#9CC8E6" stroke-width="1.5"/><circle cx="52" cy="52" r="40" fill="#14376B"/><path d="M38 53l10 10 18-20" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 id="grazie-titolo" class="text-[26px] leading-[1.15] tracking-[-0.005em] lg:mt-[6px] lg:text-[44px] lg:leading-[56px] lg:tracking-normal">Grazie, Laura!<br class="lg:hidden"> Ordine confermato.</h2>
+    <p class="text-sm leading-[1.45] text-primary/75 lg:mt-[11px] lg:text-[15px] lg:leading-5 lg:text-primary/70">Ti abbiamo inviato la conferma a<br class="lg:hidden"> laura.bianchi@email.it.</p>
+    <p class="rounded-full border-[1.2px] border-secondary bg-white px-[18px] py-[9px] text-[13px] leading-4 font-bold lg:mt-[17px] lg:flex lg:h-[38px] lg:w-[220px] lg:items-center lg:justify-center lg:border lg:p-0 lg:text-xs">Ordine #SOMA-000000</p>
+    <div class="mt-4 flex w-full flex-col gap-3 lg:hidden">
+    <a href="#" class="inline-flex items-center justify-center font-bold transition-colors rounded-[10px] bg-primary text-primary-content shadow-[0_6px_16px_rgba(20,55,107,0.18)] hover:bg-primary/90 lg:shadow-none h-[50px] text-[15px] lg:h-[46px] lg:w-[200px] lg:rounded-[7px] lg:text-xs">Segui il tuo ordine</a>
+    <a href="#" class="inline-flex items-center justify-center font-bold transition-colors rounded-[10px] border-[1.5px] border-primary bg-white/70 text-primary hover:bg-primary hover:text-primary-content lg:bg-white h-[50px] text-[15px] lg:h-[46px] lg:w-[200px] lg:rounded-[7px] lg:text-xs">Scarica la fattura</a>
+    <a href="catalogo.html" class="inline-flex items-center justify-center font-bold transition-colors rounded-[10px] border-[1.5px] border-primary bg-white/70 text-primary hover:bg-primary hover:text-primary-content lg:bg-white h-[50px] text-[15px] lg:h-[46px] lg:w-[200px] lg:rounded-[7px] lg:text-xs">Torna al catalogo</a>
+  </div>
+  </section>
+
+  <!-- Cosa succede ora: timeline su mobile, 3 card su desktop -->
+  <section class="order-2 rounded-2xl border border-primary/[0.07] bg-white px-4 py-[18px] shadow-[0_6px_20px_rgba(20,55,107,0.06)] lg:border-base-300 lg:shadow-none lg:order-none lg:col-span-2 lg:row-start-3 lg:mt-[34px] lg:border-0 lg:bg-transparent lg:p-0" aria-labelledby="poi-titolo">
+    <h2 id="poi-titolo" class="text-[19px] leading-6 lg:text-[28px] lg:leading-9">Cosa succede ora</h2>
+    <p class="mt-1 text-[13px] leading-[17px] text-primary/65 lg:mt-[7px] lg:text-[13.5px] lg:leading-[18px] lg:text-primary/70">Ecco i prossimi passi, dal magazzino a casa tua.</p>
+    <ol class="mt-4 flex flex-col gap-1 lg:mt-[28px] lg:grid lg:grid-cols-3 lg:gap-[52px]">
+      <li class="flex gap-3 pb-[18px] lg:block lg:h-40 lg:rounded-2xl lg:border lg:border-base-300 lg:bg-white lg:p-[26px] lg:pt-[25px] lg:pb-0">
+        <div class="flex w-[26px] shrink-0 flex-col items-center lg:contents">
+          <span class="flex size-[26px] items-center justify-center rounded-full border-[1.5px] text-xs font-bold lg:float-left lg:size-9 lg:border-0 lg:text-[13px] bg-primary text-white border-primary lg:bg-primary lg:text-primary-content lg:border-primary">1</span>
+          <span class="mt-0 w-0.5 flex-1 bg-secondary lg:hidden" aria-hidden="true"></span>
+        </div>
+        <div class="pt-[3px] lg:pt-0">
+          <h3 class="font-sans text-[15px] leading-5 lg:ml-[51px] lg:flex lg:h-9 lg:items-center lg:font-display lg:text-base">Prepariamo i pezzi</h3>
+          <p class="mt-[3px] text-[13px] leading-[1.45] text-primary/70 lg:clear-left lg:mt-[15px] lg:px-[2px] lg:text-xs lg:leading-5">Controlliamo ogni componente e i pacchetti IA<br class="hidden lg:inline"> prima di imballarli con cura.</p>
+        </div>
+      </li>
+      <li class="flex gap-3 pb-[18px] lg:block lg:h-40 lg:rounded-2xl lg:border lg:border-base-300 lg:bg-white lg:p-[26px] lg:pt-[25px] lg:pb-0">
+        <div class="flex w-[26px] shrink-0 flex-col items-center lg:contents">
+          <span class="flex size-[26px] items-center justify-center rounded-full border-[1.5px] text-xs font-bold lg:float-left lg:size-9 lg:border-0 lg:text-[13px] bg-white border-secondary lg:bg-primary lg:text-primary-content lg:border-primary">2</span>
+          <span class="mt-0 w-0.5 flex-1 bg-secondary lg:hidden" aria-hidden="true"></span>
+        </div>
+        <div class="pt-[3px] lg:pt-0">
+          <h3 class="font-sans text-[15px] leading-5 lg:ml-[51px] lg:flex lg:h-9 lg:items-center lg:font-display lg:text-base">Ti avvisiamo della spedizione</h3>
+          <p class="mt-[3px] text-[13px] leading-[1.45] text-primary/70 lg:clear-left lg:mt-[15px] lg:px-[2px] lg:text-xs lg:leading-5">Riceverai email e SMS con il codice di tracking<span class="lg:hidden"> non appena il corriere ritira il pacco</span>.</p>
+        </div>
+      </li>
+      <li class="flex gap-3 lg:block lg:h-40 lg:rounded-2xl lg:border lg:border-base-300 lg:bg-white lg:p-[26px] lg:pt-[25px] lg:pb-0">
+        <div class="flex w-[26px] shrink-0 flex-col items-center lg:contents">
+          <span class="flex size-[26px] items-center justify-center rounded-full border-[1.5px] text-xs font-bold lg:float-left lg:size-9 lg:border-0 lg:text-[13px] bg-white border-secondary lg:bg-primary lg:text-primary-content lg:border-primary">3</span>
+          
+        </div>
+        <div class="pt-[3px] lg:pt-0">
+          <h3 class="font-sans text-[15px] leading-5 lg:ml-[51px] lg:flex lg:h-9 lg:items-center lg:font-display lg:text-base">Monti e inizi</h3>
+          <p class="mt-[3px] text-[13px] leading-[1.45] text-primary/70 lg:clear-left lg:mt-[15px] lg:px-[2px] lg:text-xs lg:leading-5">Insieme ai pezzi trovi la guida: ogni componente<br class="hidden lg:inline"> si aggancia agli altri senza strumenti.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="order-3 rounded-2xl border border-primary/[0.07] bg-white px-4 py-[18px] shadow-[0_6px_20px_rgba(20,55,107,0.06)] lg:border-base-300 lg:shadow-none flex flex-col gap-[14px] lg:order-none lg:row-start-2 lg:mt-[58px] lg:h-[540px] lg:gap-0 lg:px-7 lg:pt-[23px]" aria-labelledby="riepilogo-titolo">
+    <h2 id="riepilogo-titolo" class="text-[19px] leading-6 lg:text-xl lg:leading-[26px]">Riepilogo ordine</h2>
+    <ul class="flex flex-col gap-4 lg:mt-[18px] lg:gap-3">
+      <li class="flex items-start gap-3 lg:gap-[21px] lg:border-b lg:border-base-300 lg:pb-[11px]">
+        <img class="size-12 shrink-0 rounded-[10px] bg-base-200 object-cover lg:size-[76px] lg:rounded-lg" src="img/asset_091.jpg" alt="">
+        <div class="min-w-0 flex-1 lg:pt-[11px]">
+          <p class="text-[14.5px] leading-[19px] font-bold lg:text-[15.5px] lg:leading-5">Mano M1</p>
+          <p class="mt-0.5 text-xs leading-[1.4] text-primary/65 lg:mt-[5px] lg:text-[11.5px] lg:leading-[15px] lg:text-primary/70">Notte · Taglia M · Satinata</p>
+          <p class="text-xs leading-[1.4] text-primary/65 lg:mt-[5px] lg:text-[11.5px] lg:leading-[15px] lg:text-primary/70">Con Pacchetto Cucina</p>
+        </div>
+        <div class="text-right lg:pt-[11px]">
+          <p class="text-sm leading-[18px] font-bold lg:text-sm lg:leading-5">€ 000</p>
+          <p class="mt-0.5 text-[11.5px] leading-[15px] text-primary/60 lg:mt-[5px] lg:text-[10.5px] lg:text-primary/70">× 1</p>
+        </div>
+      </li>
+      <li class="flex items-start gap-3 lg:gap-[21px] lg:border-b lg:border-base-300 lg:pb-[11px]">
+        <img class="size-12 shrink-0 rounded-[10px] bg-base-200 object-cover lg:size-[76px] lg:rounded-lg" src="img/asset_033.jpg" alt="">
+        <div class="min-w-0 flex-1 lg:pt-[11px]">
+          <p class="text-[14.5px] leading-[19px] font-bold lg:text-[15.5px] lg:leading-5">Occhi V1</p>
+          <p class="mt-0.5 text-xs leading-[1.4] text-primary/65 lg:mt-[5px] lg:text-[11.5px] lg:leading-[15px] lg:text-primary/70">Acqua · Opaca</p>
+          <p class="text-xs leading-[1.4] text-primary/65 lg:mt-[5px] lg:text-[11.5px] lg:leading-[15px] lg:text-primary/70">Senza pacchetto IA</p>
+        </div>
+        <div class="text-right lg:pt-[11px]">
+          <p class="text-sm leading-[18px] font-bold lg:text-sm lg:leading-5">€ 000</p>
+          <p class="mt-0.5 text-[11.5px] leading-[15px] text-primary/60 lg:mt-[5px] lg:text-[10.5px] lg:text-primary/70">× 1</p>
+        </div>
+      </li>
+      <li class="flex items-start gap-3 lg:gap-[21px]">
+        <img class="size-12 shrink-0 rounded-[10px] bg-base-200 object-cover lg:size-[76px] lg:rounded-lg" src="img/asset_092.jpg" alt="">
+        <div class="min-w-0 flex-1 lg:pt-[11px]">
+          <p class="text-[14.5px] leading-[19px] font-bold lg:text-[15.5px] lg:leading-5">Bocca L1</p>
+          <p class="mt-0.5 text-xs leading-[1.4] text-primary/65 lg:mt-[5px] lg:text-[11.5px] lg:leading-[15px] lg:text-primary/70">Ghiaccio · Taglia S · Opaca</p>
+          <p class="text-xs leading-[1.4] text-primary/65 lg:mt-[5px] lg:text-[11.5px] lg:leading-[15px] lg:text-primary/70">Con Pacchetto No Thanks</p>
+        </div>
+        <div class="text-right lg:pt-[11px]">
+          <p class="text-sm leading-[18px] font-bold lg:text-sm lg:leading-5">€ 000</p>
+          <p class="mt-0.5 text-[11.5px] leading-[15px] text-primary/60 lg:mt-[5px] lg:text-[10.5px] lg:text-primary/70">× 1</p>
+        </div>
+      </li>
+    </ul>
+    <hr class="border-primary/12 lg:mt-[29px] lg:border-primary">
+    <dl class="flex flex-col gap-[14px] text-sm leading-[18px] lg:mt-[15px] lg:gap-[11px] lg:text-[13px] lg:leading-[17px]">
+      <div class="flex justify-between gap-3 "><dt class="text-primary/70">Componenti (3)</dt><dd class="text-right">€ 000</dd></div>
+      <div class="flex justify-between gap-3 "><dt class="text-primary/70">Pacchetti IA (2)</dt><dd class="text-right">€ 000</dd></div>
+      <div class="flex justify-between gap-3 "><dt class="text-primary/70">Spedizione</dt><dd class="text-right font-bold">Gratuita</dd></div>
+    </dl>
+    <hr class="border-primary/12 lg:hidden">
+    <div class="flex items-end justify-between lg:mt-[27px] lg:items-start">
+      <p class="text-base leading-5 font-bold lg:pt-[6px] lg:text-[15px]">Totale pagato</p>
+      <p class="text-right"><span class="block font-display text-[28px] leading-9 font-bold lg:text-[26px] lg:leading-[30px]">€ 000</span>
+        <span class="block text-[11px] leading-[14px] text-primary/60 lg:hidden">IVA inclusa</span></p>
+    </div>
+  </section>
+
+  <section class="order-4 rounded-2xl border border-primary/[0.07] bg-white px-4 py-[18px] shadow-[0_6px_20px_rgba(20,55,107,0.06)] lg:border-base-300 lg:shadow-none lg:order-none lg:row-start-2 lg:mt-[58px] lg:h-[540px] lg:px-7 lg:pt-[23px]" aria-labelledby="dettagli-titolo">
+    <h2 id="dettagli-titolo" class="text-[19px] leading-6 lg:text-xl lg:leading-[26px]">Dettagli</h2>
+    <dl class="mt-[3px] lg:mt-[1px]">
+      <div class="py-[18px] last:pb-[13px] lg:pt-[12px] lg:pb-[13px] lg:border-b lg:border-base-300">
+        <dt class="text-[14.5px] leading-[19px] font-bold lg:text-[13.5px] lg:leading-[18px]">Consegna</dt>
+        <dd class="mt-1 text-[13.5px] leading-[1.5] text-primary/75 lg:mt-[4px] lg:text-[12.5px] lg:leading-5 lg:text-primary/70">Laura Bianchi<br>Via dei Girasoli 12, 20100 Milano (MI), Italia<br>Standard · arrivo in 3–5 giorni lavorativi</dd>
+      </div>
+      <div class="py-[18px] last:pb-[13px] lg:pt-[12px] lg:pb-[13px] lg:border-b lg:border-base-300">
+        <dt class="text-[14.5px] leading-[19px] font-bold lg:text-[13.5px] lg:leading-[18px]">Pagamento</dt>
+        <dd class="mt-1 text-[13.5px] leading-[1.5] text-primary/75 lg:mt-[4px] lg:text-[12.5px] lg:leading-5 lg:text-primary/70">Carta Visa •••• 0000<br>€ 000 · Verificato con 3D Secure</dd>
+      </div>
+      <div class="py-[18px] last:pb-[13px] lg:pt-[12px] lg:pb-[13px] lg:border-b lg:border-base-300">
+        <dt class="text-[14.5px] leading-[19px] font-bold lg:text-[13.5px] lg:leading-[18px]">Fatturazione</dt>
+        <dd class="mt-1 text-[13.5px] leading-[1.5] text-primary/75 lg:mt-[4px] lg:text-[12.5px] lg:leading-5 lg:text-primary/70">Uguale all’indirizzo di spedizione</dd>
+      </div>
+      <div class="py-[18px] last:pb-[13px] lg:pt-[12px] lg:pb-[13px]">
+        <dt class="text-[14.5px] leading-[19px] font-bold lg:text-[13.5px] lg:leading-[18px]">Contatto</dt>
+        <dd class="mt-1 text-[13.5px] leading-[1.5] text-primary/75 lg:mt-[4px] lg:text-[12.5px] lg:leading-5 lg:text-primary/70">laura.bianchi@email.it<br>+39 333 123 4567</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="hidden lg:col-span-2 lg:row-start-4 lg:mt-[44px] lg:flex lg:justify-center lg:gap-4">
+    <a href="#" class="inline-flex items-center justify-center font-bold transition-colors rounded-[10px] bg-primary text-primary-content shadow-[0_6px_16px_rgba(20,55,107,0.18)] hover:bg-primary/90 lg:shadow-none h-[50px] text-[15px] lg:h-[46px] lg:w-[200px] lg:rounded-[7px] lg:text-xs">Segui il tuo ordine</a>
+    <a href="#" class="inline-flex items-center justify-center font-bold transition-colors rounded-[10px] border-[1.5px] border-primary bg-white/70 text-primary hover:bg-primary hover:text-primary-content lg:bg-white h-[50px] text-[15px] lg:h-[46px] lg:w-[200px] lg:rounded-[7px] lg:text-xs">Scarica la fattura</a>
+    <a href="catalogo.html" class="inline-flex items-center justify-center font-bold transition-colors rounded-[10px] border-[1.5px] border-primary bg-white/70 text-primary hover:bg-primary hover:text-primary-content lg:bg-white h-[50px] text-[15px] lg:h-[46px] lg:w-[200px] lg:rounded-[7px] lg:text-xs">Torna al catalogo</a>
+  </div>
+</div>
+</div>
+
+  </main>
+
+  <div class="mt-20 bg-linear-to-b from-base-100 to-base-300 lg:mt-32">
+
+  <section class="mx-auto flex max-w-[1565px] flex-col gap-6 px-6 pt-12 pb-8 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:pt-10" aria-labelledby="cta-titolo">
+    <div class="lg:max-w-[560px]">
+      <h2 id="cta-titolo" class="text-2xl lg:text-xl">Pronto a montare i tuoi componenti?</h2>
+      <p class="mt-3 text-notte/70 lg:mt-2 lg:text-sm">La guida ti spiega come agganciare ogni pezzo, passo dopo passo.</p>
+    </div>
+
+    <div class="flex flex-col gap-3 lg:flex-row">
+      <a href="come-funziona.html" class="btn btn-primary w-full lg:w-auto">Leggi la guida</a>
+      <a href="contatti.html" class="btn btn-outline btn-primary w-full bg-white hover:bg-primary hover:text-primary-content lg:w-auto">Parla con un operatore</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="px-4 pb-10">
+  <div class="mx-auto max-w-[1565px] rounded-2xl bg-base-100 px-5 py-8">
+    <div class="grid gap-8 lg:grid-cols-4">
+      <div>
+        <p class="font-display text-xl font-bold">SOMA</p>
+        <p class="mt-3 text-sm">Componenti robotici intelligenti per la vita di ogni giorno.</p>
+      </div>
+      <div>
+        <h2 class="font-bold">Menù</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="catalogo.html" class="text-notte/70 hover:text-notte">Catalogo</a></li>
+          <li><a href="come-funziona.html" class="text-notte/70 hover:text-notte">Come funziona</a></li>
+          <li><a href="about.html" class="text-notte/70 hover:text-notte">About us</a></li>
+          <li><a href="contatti.html" class="text-notte/70 hover:text-notte">Contatti e FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-bold">Contatti</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li>ciao@soma2050.it</li>
+          <li>+39 02 1234 5678</li>
+          <li>Via dei Robot 50, 20100 Milano</li>
+          <li>Lun–Ven · 9:00–18:00</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-bold">Seguici</h2>
+      </div>
+    </div>
+    <p class="mt-8 border-t border-secondary pt-4 text-xs">© 2050 SOMA · A smart-limb project</p>
+  </div>
+</footer>
+</body>
+</html>
