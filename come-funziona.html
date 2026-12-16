@@ -72,129 +72,140 @@
   <!-- MAIN: cambia solo il contenuto qui dentro. pt-28 lg:pt-36 lascia spazio sotto la nav fissa -->
   <main class="mx-auto max-w-[1565px] px-5 pt-28 pb-12 lg:pt-36">
 
+<!-- Sfondo sfumato in alto, a tutta larghezza (Figma: rettangolo 1920×520 desktop, 402×410 mobile) -->
+<img class="pointer-events-none absolute inset-x-0 top-0 h-[362px] w-full object-fill lg:h-[520px]" src="img/asset_018.jpg" alt="">
+
+<!-- Da 1605px in su il contenuto è largo 1565px come nel mockup -->
+<div class="relative min-[1605px]:-mx-5">
+
 <!-- INTRO -->
-<section class="relative isolate text-center">
-  <span class="absolute right-[10%] top-0 -z-10 hidden size-72 rounded-full bg-secondary/40 blur-3xl lg:block" aria-hidden="true"></span>
-  <p class="text-left text-sm"><a href="index.html">Home</a> / Come funziona</p>
-  <p class="mt-10 text-xs tracking-widest text-primary/60 lg:hidden">GUIDA AI COMPONENTI</p>
-  <h1 class="mx-auto mt-3 max-w-3xl font-display text-4xl font-bold text-primary lg:mt-10 lg:text-5xl">
-    Come funzionano i componenti, in poche parole.
+<section class="text-center">
+  <p class="hidden text-left text-[13px] text-primary/80 lg:-mt-6 lg:block"><a href="index.html">Home</a> / Come funziona</p>
+  <p class="text-xs tracking-[0.08em] text-primary/60 lg:hidden">GUIDA AI COMPONENTI</p>
+  <h1 class="mt-3 text-[30px] leading-[1.12] tracking-[-0.01em] text-primary lg:mt-[61px] lg:tracking-normal lg:text-[56px] lg:leading-[1.1]">
+    Come funzionano<br class="lg:hidden"> i componenti,<br> in poche parole.
   </h1>
-  <p class="mx-auto mt-6 max-w-md text-primary/70">
-    Scorri lungo la linea per scoprire come si compra, si monta e si fa crescere un componente.
+  <p class="mt-3.5 px-1 text-base leading-normal text-primary/70 lg:mt-[22px] lg:px-0 lg:text-lg lg:leading-[1.5]">
+    Scorri lungo la linea per scoprire come si compra, si monta<br class="hidden lg:inline"> e si fa crescere un componente.
   </p>
-  <svg class="mx-auto mt-6 size-6 lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
-  </svg>
 </section>
 
 <!--
   I 5 PASSI
-  Mobile: la linea sta a sinistra, sotto i numeri.
-  Desktop: la linea sta al centro e testo e foto si alternano ai lati.
-  Nei passi pari la foto va a sinistra con lg:order-first.
+  Mobile: numeri e linea a sinistra, testo e foto uno sotto l'altro.
+  Desktop: linea al centro, testo e foto si alternano ai lati (nei passi pari la foto va a sinistra con lg:order-first).
 -->
-<ol class="relative mt-16 space-y-16 lg:mt-32 lg:space-y-32">
-  <span class="absolute inset-y-0 left-1/2 hidden w-px bg-secondary lg:block" aria-hidden="true"></span>
+<ol class="relative mt-[66px] flex flex-col lg:mt-[176px] lg:gap-[180px] lg:py-[95px]">
+  <span class="absolute inset-y-0 left-1/2 hidden w-0.5 -translate-x-1/2 bg-secondary lg:block" aria-hidden="true"></span>
 
   <!-- Passo 1 -->
-  <li class="relative grid gap-6 pl-12 lg:grid-cols-2 lg:items-center lg:gap-32 lg:pl-0">
-    <span class="absolute top-7 -bottom-16 left-[13px] w-0.5 bg-secondary lg:hidden" aria-hidden="true"></span>
-    <span class="absolute left-0 top-0 flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-4 ring-base-100 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">1</span>
-    <div>
-      <p class="text-xs font-bold tracking-widest text-primary/55">PASSO 1 DI 5</p>
-      <h2 class="mt-2 text-2xl lg:text-3xl">Ogni componente è un pezzo unico e indipendente.</h2>
-      <p class="mt-3 text-primary/70">Mano, testa, occhi o bocca: puoi acquistare anche un singolo componente, senza dover comprare un robot intero.</p>
+  <li class="relative pb-11 pl-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-[16.9%] lg:p-0">
+    <span class="absolute top-[26px] bottom-0 left-3 w-0.5 bg-secondary lg:hidden" aria-hidden="true"></span>
+    <span class="absolute top-0 left-0 z-10 flex size-[26px] items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-[3px] ring-base-100 lg:top-1/2 lg:left-1/2 lg:size-10 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:text-[13px] lg:ring-0">1</span>
+    <div class="lg:w-[107%]">
+      <p class="pt-0.5 text-[11px] font-bold tracking-[0.06em] text-primary/55 lg:pt-0 lg:font-normal lg:tracking-normal lg:text-primary/70">PASSO 1 DI 5</p>
+      <h2 class="mt-2.5 text-[22px] leading-[1.18] tracking-[-0.005em] lg:mt-[17px] lg:text-[38px] lg:leading-[48px]">Ogni componente è<br class="lg:hidden"> <span class="lg:hidden">un pezzo a sé.</span><span class="hidden lg:inline">un pezzo unico e indipendente.</span></h2>
+      <p class="mt-2.5 text-[15px] leading-normal text-primary/70 lg:mt-[17px] lg:text-[17px] lg:leading-[22px]">
+        <span class="lg:hidden">Mano, testa, occhi o bocca: puoi comprarne anche uno solo. Non serve un robot intero.</span>
+        <span class="hidden lg:inline">Mano, testa, occhi o bocca: puoi acquistare anche un singolo componente, senza dover comprare un robot intero.</span>
+      </p>
     </div>
-    <img class="aspect-[16/10] w-full rounded-2xl object-cover shadow-lg shadow-primary/10" src="img/asset_097.jpg" alt="Una mano e una testa robotiche usano un computer portatile su una scrivania">
+    <img class="mt-4 aspect-[322/210] w-full rounded-[14px] object-cover shadow-[0_10px_26px_rgba(20,55,107,0.10)] lg:mt-0 lg:aspect-[651/340] lg:rounded-[21px] lg:border lg:border-secondary lg:shadow-none" src="img/asset_097.jpg" alt="Una mano e una testa robotiche usano un computer portatile su una scrivania">
   </li>
 
-  <!-- Passo 2: con mano e braccio che si attaccano -->
-  <li class="relative grid gap-6 pl-12 lg:grid-cols-2 lg:items-center lg:gap-32 lg:pl-0">
-    <span class="absolute top-7 -bottom-16 left-[13px] w-0.5 bg-secondary lg:hidden" aria-hidden="true"></span>
-    <span class="absolute left-0 top-0 flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-4 ring-base-100 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">2</span>
-    <div class="group">
-      <p class="text-xs font-bold tracking-widest text-primary/55">PASSO 2 DI 5</p>
-      <h2 class="mt-2 text-2xl lg:text-3xl">Si stacca e si attacca.</h2>
-      <p class="mt-3 text-primary/70">Ogni pezzo è dotato di un anello magnetico che permette di unirlo agli altri senza strumenti e rimuoverlo facilmente quando vuoi.</p>
+  <!-- Passo 2 -->
+  <li class="relative pb-11 pl-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-[16.9%] lg:p-0">
+    <span class="absolute top-[26px] bottom-0 left-3 w-0.5 bg-secondary lg:hidden" aria-hidden="true"></span>
+    <span class="absolute top-0 left-0 z-10 flex size-[26px] items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-[3px] ring-base-100 lg:top-1/2 lg:left-1/2 lg:size-10 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:text-[13px] lg:ring-0">2</span>
+    <div>
+      <p class="pt-0.5 text-[11px] font-bold tracking-[0.06em] text-primary/55 lg:pt-0 lg:font-normal lg:tracking-normal lg:text-primary/70">PASSO 2 DI 5</p>
+      <h2 class="mt-2.5 text-[22px] leading-[1.18] tracking-[-0.005em] lg:mt-[17px] lg:text-[38px] lg:leading-[48px]">Si stacca e si attacca.</h2>
+      <p class="mt-2.5 text-[15px] leading-normal text-primary/70 lg:mt-[17px] lg:text-[17px] lg:leading-[22px]">
+        <span class="lg:hidden">Ogni pezzo ha un anello magnetico: si unisce agli altri senza strumenti e si toglie quando vuoi.</span>
+        <span class="hidden lg:inline">Ogni pezzo è dotato di un anello magnetico che permette di unirlo agli altri senza strumenti e rimuoverlo facilmente quando vuoi.</span>
+      </p>
 
-      <!-- Prova: quando il toggle è acceso, mano e braccio si avvicinano -->
-      <div class="mt-6 flex gap-3 lg:max-w-sm">
-        <div class="flex-1 rounded-xl bg-white/80 p-3 text-center transition-transform duration-500 group-has-checked:translate-x-2">
-          <img class="mx-auto h-14 object-contain" src="img/asset_101.png" alt="">
-          <p class="mt-1 text-sm font-bold">Mano</p>
+      <!--
+        PROVA ATTACCA / STACCA (solo CSS, niente JavaScript)
+        Quando il toggle è acceso, mano e braccio scorrono uno verso l'altro finché gli anelli si toccano,
+        poi l'anello si illumina. Spento: tornano al loro posto.
+        Le misure (13.5%, 3.8%, 11%, 47%) vengono dalla posizione degli anelli dentro le due immagini.
+      -->
+      <div class="group mt-4 lg:mt-[22px]">
+        <div class="flex gap-2.5">
+          <div class="flex-1 rounded-xl border border-white bg-white/85 p-2.5 text-center shadow-[0_8px_24px_rgba(20,55,107,0.08)] transition duration-500 group-has-checked:border-transparent group-has-checked:bg-transparent group-has-checked:shadow-none lg:max-w-[205px] lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+            <img class="relative z-10 w-full transition-transform duration-700 ease-in-out group-has-checked:translate-x-[calc(13.5%+15px)] group-has-checked:translate-y-[3.8%] motion-reduce:transition-none lg:group-has-checked:translate-x-[calc(13.5%+5px)]" src="img/asset_101.png" alt="">
+            <p class="mt-1.5 text-[13px] font-bold lg:-mt-2 lg:text-[11px]">Mano</p>
+          </div>
+          <div class="relative flex-1 rounded-xl border border-white bg-white/85 p-2.5 text-center shadow-[0_8px_24px_rgba(20,55,107,0.08)] transition duration-500 group-has-checked:border-transparent group-has-checked:bg-transparent group-has-checked:shadow-none lg:max-w-[205px] lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+            <div class="relative transition-transform duration-700 ease-in-out group-has-checked:-translate-x-[calc(13.5%+15px)] group-has-checked:-translate-y-[3.8%] motion-reduce:transition-none lg:group-has-checked:-translate-x-[calc(13.5%+5px)]">
+              <img class="w-full" src="img/asset_102.png" alt="">
+              <!-- luce sull'anello quando i pezzi si toccano -->
+              <span class="absolute top-[47%] left-[11%] size-6 -translate-x-1/2 -translate-y-1/2 scale-50 rounded-full bg-secondary opacity-0 blur-[6px] transition duration-500 group-has-checked:scale-100 group-has-checked:opacity-100 group-has-checked:delay-500" aria-hidden="true"></span>
+            </div>
+            <p class="mt-1.5 text-[13px] font-bold lg:-mt-2 lg:text-[11px]">Braccio</p>
+          </div>
         </div>
-        <div class="flex-1 rounded-xl bg-white/80 p-3 text-center transition-transform duration-500 group-has-checked:-translate-x-2">
-          <img class="mx-auto h-14 object-contain" src="img/asset_102.png" alt="">
-          <p class="mt-1 text-sm font-bold">Braccio</p>
-        </div>
+        <label class="mt-3 flex w-fit cursor-pointer items-center gap-2.5 text-[13px] font-bold lg:mt-[40px] lg:gap-1.5 lg:text-[11px]">
+          <span class="group-has-checked:hidden">Attacca</span>
+          <span class="hidden group-has-checked:inline">Stacca</span>
+          <input type="checkbox" class="toggle toggle-primary [--size:22px] lg:[--size:19px]">
+        </label>
       </div>
-      <label class="mt-4 flex w-fit cursor-pointer items-center gap-3 text-sm font-bold">
-        Attacca
-        <input type="checkbox" class="toggle toggle-primary toggle-sm">
-      </label>
     </div>
-    <img class="aspect-[16/10] w-full rounded-2xl object-cover shadow-lg shadow-primary/10 lg:order-first" src="img/asset_096.jpg" alt="Una mano robotica staccata dal suo braccio, con l'anello magnetico in vista">
+    <img class="mt-4 aspect-[322/210] w-full rounded-[14px] object-cover shadow-[0_10px_26px_rgba(20,55,107,0.10)] lg:order-first lg:mt-0 lg:aspect-[651/340] lg:rounded-[21px] lg:border lg:border-secondary lg:shadow-none" src="img/asset_096.jpg" alt="Una mano robotica staccata dal suo braccio, con l'anello magnetico in vista">
   </li>
 
   <!-- Passo 3 -->
-  <li class="relative grid gap-6 pl-12 lg:grid-cols-2 lg:items-center lg:gap-32 lg:pl-0">
-    <span class="absolute top-7 -bottom-16 left-[13px] w-0.5 bg-secondary lg:hidden" aria-hidden="true"></span>
-    <span class="absolute left-0 top-0 flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-4 ring-base-100 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">3</span>
-    <div>
-      <p class="text-xs font-bold tracking-widest text-primary/55">PASSO 3 DI 5</p>
-      <h2 class="mt-2 text-2xl lg:text-3xl">Il compito lo dà un pacchetto IA.</h2>
-      <p class="mt-3 text-primary/70">Ogni componente ha i suoi pacchetti IA, come cucina o giardinaggio. Si acquistano a parte, anche dopo.</p>
+  <li class="relative pb-11 pl-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-[16.9%] lg:p-0">
+    <span class="absolute top-[26px] bottom-0 left-3 w-0.5 bg-secondary lg:hidden" aria-hidden="true"></span>
+    <span class="absolute top-0 left-0 z-10 flex size-[26px] items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-[3px] ring-base-100 lg:top-1/2 lg:left-1/2 lg:size-10 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:text-[13px] lg:ring-0">3</span>
+    <div class="lg:w-[107%]">
+      <p class="pt-0.5 text-[11px] font-bold tracking-[0.06em] text-primary/55 lg:pt-0 lg:font-normal lg:tracking-normal lg:text-primary/70">PASSO 3 DI 5</p>
+      <h2 class="mt-2.5 text-[22px] leading-[1.18] tracking-[-0.005em] lg:mt-[17px] lg:text-[38px] lg:leading-[48px]">Il compito lo dà<br class="lg:hidden"> un pacchetto IA.</h2>
+      <p class="mt-2.5 text-[15px] leading-normal text-primary/70 lg:mt-[17px] lg:text-[17px] lg:leading-[22px]">Ogni componente ha i suoi pacchetti IA, come cucina o giardinaggio. Si acquistano a parte, anche dopo.</p>
     </div>
-    <img class="aspect-[16/10] w-full rounded-2xl object-cover shadow-lg shadow-primary/10" src="img/asset_098.jpg" alt="Due persone parlano a un tavolo accanto a un orecchio robotico che traduce">
+    <img class="mt-4 aspect-[322/210] w-full rounded-[14px] object-cover shadow-[0_10px_26px_rgba(20,55,107,0.10)] lg:mt-0 lg:aspect-[651/340] lg:rounded-[21px] lg:border lg:border-secondary lg:shadow-none" src="img/asset_098.jpg" alt="Due persone parlano a un tavolo accanto a un orecchio robotico che traduce">
   </li>
 
   <!-- Passo 4 -->
-  <li class="relative grid gap-6 pl-12 lg:grid-cols-2 lg:items-center lg:gap-32 lg:pl-0">
-    <span class="absolute top-7 -bottom-16 left-[13px] w-0.5 bg-secondary lg:hidden" aria-hidden="true"></span>
-    <span class="absolute left-0 top-0 flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-4 ring-base-100 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">4</span>
+  <li class="relative pb-11 pl-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-[16.9%] lg:p-0">
+    <span class="absolute top-[26px] bottom-0 left-3 w-0.5 bg-secondary lg:hidden" aria-hidden="true"></span>
+    <span class="absolute top-0 left-0 z-10 flex size-[26px] items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-[3px] ring-base-100 lg:top-1/2 lg:left-1/2 lg:size-10 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:text-[13px] lg:ring-0">4</span>
     <div>
-      <p class="text-xs font-bold tracking-widest text-primary/55">PASSO 4 DI 5</p>
-      <h2 class="mt-2 text-2xl lg:text-3xl">Ti diciamo se due pezzi vanno d'accordo.</h2>
-      <p class="mt-3 text-primary/70">Prima di pagare, il sito controlla la compatibilità e ti avvisa se due pezzi non funzionano insieme.</p>
+      <p class="pt-0.5 text-[11px] font-bold tracking-[0.06em] text-primary/55 lg:pt-0 lg:font-normal lg:tracking-normal lg:text-primary/70">PASSO 4 DI 5</p>
+      <h2 class="mt-2.5 text-[22px] leading-[1.18] tracking-[-0.005em] lg:mt-[17px] lg:text-[38px] lg:leading-[48px]">Ti diciamo se due pezzi<br class="lg:hidden"> vanno d’accordo.</h2>
+      <p class="mt-2.5 text-[15px] leading-normal text-primary/70 lg:mt-[17px] lg:text-[17px] lg:leading-[22px]">Prima di pagare, il sito controlla la compatibilità e ti avvisa se due pezzi non funzionano insieme.</p>
     </div>
-    <img class="aspect-[16/10] w-full rounded-2xl object-cover shadow-lg shadow-primary/10 lg:order-first" src="img/asset_099.jpg" alt="Due mani uniscono due componenti: l'anello si illumina di verde">
+    <img class="mt-4 aspect-[322/210] w-full rounded-[14px] object-cover shadow-[0_10px_26px_rgba(20,55,107,0.10)] lg:order-first lg:mt-0 lg:aspect-[651/340] lg:rounded-[21px] lg:border lg:border-secondary lg:shadow-none" src="img/asset_099.jpg" alt="Due mani uniscono due componenti: l'anello si illumina di verde">
   </li>
 
-  <!-- Passo 5 (l'ultimo: niente linea sotto il numero su mobile) -->
-  <li class="relative grid gap-6 pl-12 lg:grid-cols-2 lg:items-center lg:gap-32 lg:pl-0">
-    <span class="absolute left-0 top-0 flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-4 ring-base-100 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">5</span>
-    <div>
-      <p class="text-xs font-bold tracking-widest text-primary/55">PASSO 5 DI 5</p>
-      <h2 class="mt-2 text-2xl lg:text-3xl">Scegli con calma, non da solo.</h2>
-      <p class="mt-3 text-primary/70">Salva il carrello, condividilo con un familiare o parla con una persona.</p>
+  <!-- Passo 5 -->
+  <li class="relative pl-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-[16.9%] lg:p-0">
+    <span class="absolute top-[26px] bottom-0 left-3 w-0.5 bg-secondary lg:hidden" aria-hidden="true"></span>
+    <span class="absolute top-0 left-0 z-10 flex size-[26px] items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-content ring-[3px] ring-base-100 lg:top-1/2 lg:left-1/2 lg:size-10 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:text-[13px] lg:ring-0">5</span>
+    <div class="lg:w-[107%]">
+      <p class="pt-0.5 text-[11px] font-bold tracking-[0.06em] text-primary/55 lg:pt-0 lg:font-normal lg:tracking-normal lg:text-primary/70">PASSO 5 DI 5</p>
+      <h2 class="mt-2.5 text-[22px] leading-[1.18] tracking-[-0.005em] lg:mt-[17px] lg:text-[38px] lg:leading-[48px]">Scegli con calma,<br class="lg:hidden"> non da solo.</h2>
+      <p class="mt-2.5 text-[15px] leading-normal text-primary/70 lg:mt-[17px] lg:text-[17px] lg:leading-[22px]">Salva il carrello, condividilo con un familiare o parla con una persona.</p>
     </div>
-    <img class="aspect-[16/10] w-full rounded-2xl object-cover shadow-lg shadow-primary/10" src="img/asset_100.jpg" alt="Un'operatrice con le cuffie sorride davanti al computer">
+    <img class="mt-4 aspect-[322/210] w-full rounded-[14px] object-cover shadow-[0_10px_26px_rgba(20,55,107,0.10)] lg:mt-0 lg:aspect-[651/340] lg:rounded-[21px] lg:border lg:border-secondary lg:shadow-none" src="img/asset_100.jpg" alt="Un'operatrice con le cuffie sorride davanti al computer">
   </li>
 </ol>
 
+</div>
   </main>
 
   <div class="mt-20 bg-linear-to-b from-base-100 to-base-300 lg:mt-32">
 
-  <section class="mx-auto flex max-w-[1565px] flex-col gap-6 px-6 pt-12 pb-8 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:pt-10" aria-labelledby="cta-titolo">
-    <div class="lg:max-w-[560px]">
-      <h2 id="cta-titolo" class="text-2xl lg:text-xl">
-        <span class="lg:hidden">Pronto a iniziare?</span>
-        <span class="hidden lg:inline">Non sai da dove iniziare?</span>
-      </h2>
-      <p class="mt-3 text-notte/70 lg:mt-2 lg:text-sm">
-        <span class="lg:hidden">Scegli il tuo primo componente dal catalogo o parla con una persona.</span>
-        <span class="hidden lg:inline">Ti spieghiamo come funziona SOMA, passo dopo passo. Puoi chiedere al chatbot o parlare con una persona.</span>
-      </p>
-    </div>
-
-    <div class="flex flex-col gap-3 lg:flex-row">
-      <a href="catalogo.html" class="btn btn-primary w-full lg:hidden">Vai al catalogo</a>
-      <a href="come-funziona.html" class="btn btn-primary hidden lg:inline-flex">Leggi la guida</a>
-
-      <a href="contatti.html" class="btn btn-outline btn-primary w-full bg-white hover:bg-primary hover:text-primary-content lg:hidden">Parla con una persona</a>
-      <a href="contatti.html" class="btn btn-outline btn-primary hidden bg-white hover:bg-primary hover:text-primary-content lg:inline-flex">Parla con un operatore</a>
+<!-- CTA della Guida (dal mockup): su questa pagina sostituisce la fascia "Non sai da dove iniziare?" -->
+  <section class="mx-auto -mt-[72px] max-w-[1565px] px-4 pt-0 pb-8 lg:-mt-20 lg:px-5 lg:pb-[52px]" aria-labelledby="cta-titolo">
+    <div class="flex flex-col items-center rounded-[20px] border border-white bg-white/70 px-5 pt-8 pb-6 text-center shadow-[0_8px_24px_rgba(20,55,107,0.08)] lg:h-[255px] lg:justify-center lg:rounded-[50px] lg:border-0 lg:bg-base-200 lg:p-0 lg:shadow-none">
+      <h2 id="cta-titolo" class="text-2xl leading-[1.2] tracking-[-0.005em] lg:text-[36px]">Pronto? Scegli il tuo<br class="lg:hidden"> primo componente.</h2>
+      <div class="mt-6 flex w-full flex-col gap-3 lg:mt-[46px] lg:w-auto lg:flex-row">
+        <a href="catalogo.html" class="btn btn-primary h-[54px] rounded-[10px] text-base lg:h-[52px] lg:w-[180px] lg:rounded-lg lg:px-0 lg:text-sm">Vai al catalogo</a>
+        <a href="contatti.html" class="btn btn-outline btn-primary h-[54px] rounded-[10px] bg-white text-base hover:bg-primary hover:text-primary-content lg:h-[52px] lg:w-[200px] lg:rounded-lg lg:px-0 lg:text-sm">Parla con una persona</a>
+      </div>
     </div>
   </section>
 
