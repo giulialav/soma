@@ -131,12 +131,12 @@
             <button type="button" class="text-[13px] leading-none" aria-expanded="true" aria-controls="f-corpo-lista" aria-label="Nascondi Parte del corpo" data-collapse>–</button>
           </div>
           <div id="f-corpo-lista" class="mt-4 grid grid-cols-2 gap-x-[11px] gap-y-[9px]">
-            <button type="button" class="soma-filter-box" aria-pressed="true" data-filter="Mani"><span>Mani</span><span>6</span></button>
-            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Orecchie"><span>Orecchie</span><span>2</span></button>
-            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Piedi"><span>Piedi</span><span>3</span></button>
-            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Occhi"><span>Occhi</span><span>5</span></button>
-            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Naso"><span>Naso</span><span>2</span></button>
-            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Bocca"><span>Bocca</span><span>4</span></button>
+            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Mani" data-gruppo="parte"><span>Mani</span><span data-count>6</span></button>
+            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Orecchie" data-gruppo="parte"><span>Orecchie</span><span data-count>2</span></button>
+            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Piedi" data-gruppo="parte"><span>Piedi</span><span data-count>3</span></button>
+            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Occhi" data-gruppo="parte"><span>Occhi</span><span data-count>5</span></button>
+            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Naso" data-gruppo="parte"><span>Naso</span><span data-count>2</span></button>
+            <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Bocca" data-gruppo="parte"><span>Bocca</span><span data-count>4</span></button>
           </div>
         </section>
 
@@ -147,14 +147,14 @@
             <button type="button" class="text-[13px] leading-none" aria-expanded="true" aria-controls="f-funzione-lista" aria-label="Nascondi Funzione" data-collapse>–</button>
           </div>
           <div id="f-funzione-lista" class="mt-4 flex flex-wrap gap-x-[6px] gap-y-[10px]">
-            <button type="button" class="soma-pill" aria-pressed="true" data-filter="Cucina">Cucina</button>
-            <button type="button" class="soma-pill" aria-pressed="false" data-filter="Vista">Vista</button>
-            <button type="button" class="soma-pill" aria-pressed="false" data-filter="Giardinaggio">Giardinaggio</button>
-            <button type="button" class="soma-pill" aria-pressed="false" data-filter="Compagnia">Compagnia</button>
+            <button type="button" class="soma-pill" aria-pressed="false" data-filter="Cucina" data-gruppo="funzione">Cucina</button>
+            <button type="button" class="soma-pill" aria-pressed="false" data-filter="Vista" data-gruppo="funzione">Vista</button>
+            <button type="button" class="soma-pill" aria-pressed="false" data-filter="Giardinaggio" data-gruppo="funzione">Giardinaggio</button>
+            <button type="button" class="soma-pill" aria-pressed="false" data-filter="Compagnia" data-gruppo="funzione">Compagnia</button>
           </div>
         </section>
 
-        <!-- Prezzo: nel mockup non ci sono valori, solo "€ min" e "€ max" -->
+        <!-- Prezzo: i limiti sono il prezzo più basso e più alto del catalogo (calcolati da js/catalogo.js) -->
         <section class="mt-6 border-t border-ghiaccio pt-7" aria-labelledby="f-prezzo">
           <div class="flex items-center justify-between">
             <h3 id="f-prezzo" class="text-[12px]">Prezzo</h3>
@@ -162,12 +162,12 @@
           </div>
           <div id="f-prezzo-lista" class="mt-5">
             <div class="soma-range" data-price-range>
-              <input type="range" min="0" max="100" value="0" aria-label="Prezzo minimo" data-price-min>
-              <input type="range" min="0" max="100" value="100" aria-label="Prezzo massimo" data-price-max>
+              <input type="range" min="0" max="1000" step="10" value="0" aria-label="Prezzo minimo" data-price-min>
+              <input type="range" min="0" max="1000" step="10" value="1000" aria-label="Prezzo massimo" data-price-max>
             </div>
             <div class="mt-2 flex justify-between text-[10px] text-notte/70">
-              <span>€ min</span>
-              <span>€ max</span>
+              <span data-price-min-label>€ min</span>
+              <span data-price-max-label>€ max</span>
             </div>
           </div>
         </section>
@@ -176,18 +176,18 @@
         <section class="mt-6 space-y-[14px] border-t border-ghiaccio pt-7" aria-label="Altre opzioni">
           <label class="flex items-center justify-between gap-4 text-[12px]">
             Con pacchetto IA incluso
-            <input type="checkbox" class="soma-switch" checked>
+            <input type="checkbox" class="soma-switch" data-switch="ia">
           </label>
           <label class="flex items-center justify-between gap-4 text-[12px]">
             <span>
               Compatibile con i miei pezzi
               <span class="block text-[9px] text-notte/70">Mostra solo ciò che si aggancia</span>
             </span>
-            <input type="checkbox" class="soma-switch">
+            <input type="checkbox" class="soma-switch" data-switch="compatibile">
           </label>
           <label class="flex items-center justify-between gap-4 text-[12px]">
             Consegna rapida
-            <input type="checkbox" class="soma-switch">
+            <input type="checkbox" class="soma-switch" data-switch="rapida">
           </label>
         </section>
       </aside>
@@ -203,25 +203,24 @@
         </div>
 
         <div class="mt-[18px] flex items-center justify-between gap-4">
-          <p class="text-[11px] text-notte/80" aria-live="polite" data-results>24 risultati</p>
-          <!-- Nel mockup si vede solo "In evidenza"; le altre voci sono quelle tipiche di un catalogo -->
+          <p class="text-[11px] text-notte/80" aria-live="polite" data-results>6 risultati</p>
+          <!-- Ordinamento: "In evidenza" è l'ordine del mockup -->
           <label class="relative">
             <span class="sr-only">Ordina i prodotti</span>
-            <select class="h-[30px] w-[143px] cursor-pointer appearance-none rounded-[4px] border-[1.5px] border-cielo bg-white pr-7 pl-3 text-[11px]">
-              <option>Ordina: In evidenza</option>
-              <option>Ordina: Prezzo crescente</option>
-              <option>Ordina: Prezzo decrescente</option>
-              <option>Ordina: Novità</option>
+            <select data-sort class="h-[30px] w-[143px] cursor-pointer appearance-none rounded-[4px] border-[1.5px] border-cielo bg-white pr-7 pl-3 text-[11px]">
+              <option value="evidenza">Ordina: In evidenza</option>
+              <option value="prezzo-su">Ordina: Prezzo crescente</option>
+              <option value="prezzo-giu">Ordina: Prezzo decrescente</option>
             </select>
             <svg class="pointer-events-none absolute top-1/2 right-[11px] size-[8px] -translate-y-1/2" viewBox="0 0 8 6" aria-hidden="true"><path d="M0 0h8L4 6z" fill="currentColor"/></svg>
           </label>
         </div>
 
         <!-- ============ TAB: COMPONENTI ============ -->
-        <section id="pannello-componenti" role="tabpanel" aria-labelledby="tab-componenti" class="mt-[19px]" data-panel="componenti" data-results-count="24 risultati" data-breadcrumb="Componenti">
+        <section id="pannello-componenti" role="tabpanel" aria-labelledby="tab-componenti" class="mt-[19px]" data-panel="componenti" data-breadcrumb="Componenti">
           <h2 class="sr-only">Componenti</h2>
-          <ul class="grid gap-[31px] sm:grid-cols-2 min-[90rem]:grid-cols-3">
-            <li>
+          <ul class="grid gap-[31px] sm:grid-cols-2 min-[90rem]:grid-cols-3" data-grid>
+            <li data-card data-nome="Mano M1" data-prezzo="500" data-parte="Mani" data-funzione="Cucina Giardinaggio" data-ia="true" data-rapida="true" data-compatibile="Occhi V1">
               <article class="soma-product-card h-full">
                 <!-- Mano M1: non c'è un'immagine dedicata, si ritaglia la mano dell'immagine della hero (asset_042) -->
                 <div class="soma-product-media">
@@ -231,77 +230,77 @@
                   <h3 class="text-[16px] leading-[20px]">Mano M1</h3>
                   <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Presa di precisione, ideale per la cucina e per svolgere piccoli lavori quotidiani con facilità.</p>
                   <div class="mt-auto flex items-end justify-between pt-[30px]">
-                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 000</span></p>
+                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 500</span></p>
                     <p class="pb-1 text-[9px] text-notte/70">Disponibile</p>
                   </div>
                   <a href="prodotto-mano.html" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri e personalizza</a>
                 </div>
               </article>
             </li>
-            <li>
+            <li data-card data-nome="Piede P1" data-prezzo="450" data-parte="Piedi" data-funzione="" data-ia="false" data-rapida="false" data-compatibile="">
               <article class="soma-product-card h-full">
                 <img src="assets/img/catalogo/asset_044.png" width="712" height="400" alt="Piede robotico SOMA Piede P1" loading="lazy">
                 <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
                   <h3 class="text-[16px] leading-[20px]">Piede P1</h3>
                   <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Appoggio stabile e passo regolare su ogni superficie, garantendo equilibrio e continuità in ogni movimento.</p>
                   <div class="mt-auto flex items-end justify-between pt-[30px]">
-                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 000</span></p>
+                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 450</span></p>
                     <p class="pb-1 text-[9px] text-notte/70">Disponibile</p>
                   </div>
                   <a href="prodotto.html" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri e personalizza</a>
                 </div>
               </article>
             </li>
-            <li>
+            <li data-card data-nome="Occhi V1" data-prezzo="650" data-parte="Occhi" data-funzione="Vista" data-ia="false" data-rapida="true" data-compatibile="Mano M1|Naso N1|Bocca L1|Orecchio 01">
               <article class="soma-product-card h-full">
                 <img src="assets/img/catalogo/asset_033.jpg" width="2304" height="1728" alt="Occhi robotici SOMA Occhi V1" loading="lazy" class="object-[50%_58%]">
                 <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
                   <h3 class="text-[16px] leading-[20px]">Occhi V1</h3>
                   <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Vista assistita e personalizzabile, con soluzioni dedicate per supportare la visione in caso di daltonismo e miopia.</p>
                   <div class="mt-auto flex items-end justify-between pt-[30px]">
-                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 000</span></p>
+                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 650</span></p>
                     <p class="pb-1 text-[9px] text-notte/70">Disponibile</p>
                   </div>
                   <a href="prodotto.html" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri e personalizza</a>
                 </div>
               </article>
             </li>
-            <li>
+            <li data-card data-nome="Naso N1" data-prezzo="380" data-parte="Naso" data-funzione="Cucina" data-ia="true" data-rapida="true" data-compatibile="Occhi V1|Bocca L1|Orecchio 01">
               <article class="soma-product-card h-full">
                 <img src="assets/img/catalogo/asset_046.png" width="712" height="400" alt="Naso robotico SOMA Naso N1" loading="lazy">
                 <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
                   <h3 class="text-[16px] leading-[20px]">Naso N1</h3>
                   <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Riconosce profumi, rileva fughe di gas e individua alimenti prossimi alla scadenza, semplificando la vita quotidiana.</p>
                   <div class="mt-auto flex items-end justify-between pt-[30px]">
-                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 000</span></p>
+                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 380</span></p>
                     <p class="pb-1 text-[9px] text-notte/70">Disponibile</p>
                   </div>
                   <a href="prodotto.html" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri e personalizza</a>
                 </div>
               </article>
             </li>
-            <li>
+            <li data-card data-nome="Bocca L1" data-prezzo="420" data-parte="Bocca" data-funzione="Compagnia" data-ia="false" data-rapida="true" data-compatibile="Occhi V1|Naso N1|Orecchio 01">
               <article class="soma-product-card h-full">
                 <img src="assets/img/catalogo/asset_047.png" width="712" height="400" alt="Bocca robotica SOMA Bocca L1" loading="lazy">
                 <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
                   <h3 class="text-[16px] leading-[20px]">Bocca L1</h3>
                   <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Voce e conversazione interattiva per tenere compagnia, offrire supporto e fornire indicazioni durante le attività quotidiane.</p>
                   <div class="mt-auto flex items-end justify-between pt-[30px]">
-                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 000</span></p>
+                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 420</span></p>
                     <p class="pb-1 text-[9px] text-notte/70">Disponibile</p>
                   </div>
                   <a href="prodotto.html" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri e personalizza</a>
                 </div>
               </article>
             </li>
-            <li>
+            <li data-card data-nome="Orecchio 01" data-prezzo="350" data-parte="Orecchie" data-funzione="Compagnia" data-ia="true" data-rapida="false" data-compatibile="Occhi V1|Naso N1|Bocca L1">
               <article class="soma-product-card h-full">
                 <img src="assets/img/catalogo/asset_048.png" width="712" height="400" alt="Orecchio robotico SOMA Orecchio 01" loading="lazy">
                 <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
                   <h3 class="text-[16px] leading-[20px]">Orecchio 01</h3>
                   <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Ascolto attento e riconoscimento dei suoni dell'ambiente circostante, anche a distanza e in presenza di rumori di fondo.</p>
                   <div class="mt-auto flex items-end justify-between pt-[30px]">
-                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 000</span></p>
+                    <p class="flex items-baseline gap-[10px] font-display font-bold"><span class="text-[10px] font-normal text-notte/70">da</span><span class="text-[24px] leading-none">€ 350</span></p>
                     <p class="pb-1 text-[9px] text-notte/70">Presto disponibile</p>
                   </div>
                   <!-- Avviso di disponibilità: non c'è ancora un modulo, il pulsante non fa nulla -->
@@ -311,97 +310,165 @@
             </li>
           </ul>
 
-          <nav class="mt-[25px] flex justify-center gap-2" aria-label="Pagine dei componenti">
-            <a class="soma-page" aria-disabled="true" aria-label="Pagina precedente">‹</a>
-            <a href="#" class="soma-page" aria-current="page">1</a>
-            <a href="#" class="soma-page">2</a>
-            <a href="#" class="soma-page">3</a>
-            <a href="#" class="soma-page" aria-label="Pagina successiva">›</a>
-          </nav>
+          <!-- Nessun risultato: compare quando i filtri non lasciano card visibili -->
+          <div class="rounded-[12px] border border-ghiaccio bg-white/75 px-6 py-10 text-center" data-empty hidden>
+            <p class="font-display text-[16px] font-bold">Nessun prodotto corrisponde ai filtri scelti.</p>
+            <button type="button" class="soma-btn-sm soma-btn-sm-outline mt-4" data-filters-reset>Azzera i filtri</button>
+          </div>
         </section>
 
         <!-- ============ TAB: PACCHETTI IA ============ -->
-        <section id="pannello-pacchetti-ia" role="tabpanel" aria-labelledby="tab-pacchetti-ia" class="mt-[19px]" data-panel="pacchetti-ia" data-results-count="11 risultati" data-breadcrumb="Pacchetti IA" hidden>
+        <section id="pannello-pacchetti-ia" role="tabpanel" aria-labelledby="tab-pacchetti-ia" class="mt-[19px]" data-panel="pacchetti-ia" data-breadcrumb="Pacchetti IA" hidden>
           <h2 class="sr-only">Pacchetti IA</h2>
-          <ul class="grid gap-[31px] sm:grid-cols-2 min-[90rem]:grid-cols-3">
-            <li>
+          <ul class="grid gap-[31px] sm:grid-cols-2 min-[90rem]:grid-cols-3" data-grid>
+            <li data-card data-nome="Cucina" data-prezzo="590" data-parte="Mani" data-funzione="Cucina" data-ia="true" data-rapida="true" data-compatibile="Mano M1">
               <article class="soma-product-card h-full">
                 <img src="assets/img/catalogo/asset_049.png" width="712" height="400" alt="Mano robotica che taglia una zucchina su un tagliere" loading="lazy">
                 <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
                   <h3 class="text-[16px] leading-[20px]">Cucina</h3>
                   <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Ricette, tempi e sicurezza ai fornelli, ti guida passo passo mentre cucini con consigli pratici e semplici.</p>
                   <div class="mt-auto flex items-end justify-between pt-[30px]">
-                    <p class="font-display text-[24px] leading-none font-bold">€ 000</p>
+                    <p class="font-display text-[24px] leading-none font-bold">€ 590</p>
                     <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
                   </div>
                   <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
                 </div>
               </article>
             </li>
-            <li>
+            <li data-card data-nome="Giardinaggio" data-prezzo="560" data-parte="Mani" data-funzione="Giardinaggio" data-ia="true" data-rapida="true" data-compatibile="Mano M1">
               <article class="soma-product-card h-full">
                 <img src="assets/img/catalogo/asset_050.png" width="712" height="400" alt="Mano robotica che annaffia una pianta in vaso" loading="lazy">
                 <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
                   <h3 class="text-[16px] leading-[20px]">Giardinaggio</h3>
                   <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Cura delle piante e dell'orto, annaffia e ti ricorda quando serve, seguendo le loro esigenze giorno dopo giorno.</p>
                   <div class="mt-auto flex items-end justify-between pt-[30px]">
-                    <p class="font-display text-[24px] leading-none font-bold">€ 000</p>
+                    <p class="font-display text-[24px] leading-none font-bold">€ 560</p>
                     <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
                   </div>
                   <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
                 </div>
               </article>
             </li>
-            <li>
+            <li data-card data-nome="Organizzazione" data-prezzo="540" data-parte="Mani" data-funzione="" data-ia="true" data-rapida="true" data-compatibile="Mano M1">
               <article class="soma-product-card h-full">
                 <img src="assets/img/catalogo/asset_051.png" width="712" height="400" alt="Mano robotica che ripone un maglione in un cassetto" loading="lazy">
                 <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
                   <h3 class="text-[16px] leading-[20px]">Organizzazione</h3>
                   <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Agenda, promemoria e routine di ogni giorno, sempre al posto giusto per organizzare al meglio il tuo tempo.</p>
                   <div class="mt-auto flex items-end justify-between pt-[30px]">
-                    <p class="font-display text-[24px] leading-none font-bold">€ 000</p>
+                    <p class="font-display text-[24px] leading-none font-bold">€ 540</p>
                     <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
                   </div>
                   <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
                 </div>
               </article>
             </li>
-            <li>
+            <li data-card data-nome="Failed Situation" data-prezzo="690" data-parte="Mani" data-funzione="Compagnia" data-ia="true" data-rapida="true" data-compatibile="Mano M1">
               <article class="soma-product-card h-full">
                 <img src="assets/img/catalogo/asset_052.png" width="712" height="400" alt="Mano robotica blu che accarezza i capelli di una donna" loading="lazy">
                 <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
                   <h3 class="text-[16px] leading-[20px]">Failed Situation</h3>
                   <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Ti manca il tuo ex? Lui ti sta vicino e ti fa i grattini, offrendoti coccole e conforto quando ne hai più bisogno.</p>
                   <div class="mt-auto flex items-end justify-between pt-[30px]">
-                    <p class="font-display text-[24px] leading-none font-bold">€ 000</p>
+                    <p class="font-display text-[24px] leading-none font-bold">€ 690</p>
                     <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
                   </div>
                   <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
                 </div>
               </article>
             </li>
-            <li>
+            <li data-card data-nome="Verbale" data-prezzo="620" data-parte="Orecchie" data-funzione="" data-ia="true" data-rapida="true" data-compatibile="Orecchio 01">
               <article class="soma-product-card h-full">
                 <img src="assets/img/catalogo/asset_053.png" width="712" height="400" alt="Orecchio robotico su un tavolo durante una riunione, accanto a un portatile con la trascrizione" loading="lazy">
                 <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
                   <h3 class="text-[16px] leading-[20px]">Verbale</h3>
                   <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Ascolta le riunioni e scrive il verbale al posto tuo, annotando i punti chiave e le decisioni più importanti.</p>
                   <div class="mt-auto flex items-end justify-between pt-[30px]">
-                    <p class="font-display text-[24px] leading-none font-bold">€ 000</p>
+                    <p class="font-display text-[24px] leading-none font-bold">€ 620</p>
                     <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
                   </div>
                   <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
                 </div>
               </article>
             </li>
-            <li>
+            <li data-card data-nome="Home-Scent" data-prezzo="640" data-parte="Naso" data-funzione="" data-ia="true" data-rapida="true" data-compatibile="Naso N1">
               <article class="soma-product-card h-full">
                 <img src="assets/img/catalogo/asset_054.png" width="712" height="400" alt="Naso robotico che emette vapore profumato su un tavolo di legno" loading="lazy">
                 <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
                   <h3 class="text-[16px] leading-[20px]">Home-Scent</h3>
                   <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Ricostruisce gli odori del tuo passato, dalla cucina della nonna alla pioggia sull'asfalto, risvegliando vecchi ricordi.</p>
                   <div class="mt-auto flex items-end justify-between pt-[30px]">
-                    <p class="font-display text-[24px] leading-none font-bold">€ 000</p>
+                    <p class="font-display text-[24px] leading-none font-bold">€ 640</p>
+                    <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
+                  </div>
+                  <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
+                </div>
+              </article>
+            </li>
+            <li data-card data-nome="No Thanks" data-prezzo="580" data-parte="Bocca" data-funzione="" data-ia="true" data-rapida="true" data-compatibile="Bocca L1">
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/pacchetto-no-thanks.jpg" width="712" height="400" alt="Maschera con bocca robotica su un tavolo accanto a un telefono con una chiamata rifiutata" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">No Thanks</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Dice di no al posto tuo: straordinari, inviti, venditori. Educata, ferma, senza sensi di colpa.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="font-display text-[24px] leading-none font-bold">€ 580</p>
+                    <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
+                  </div>
+                  <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
+                </div>
+              </article>
+            </li>
+            <li data-card data-nome="Date-Me" data-prezzo="720" data-parte="Mani" data-funzione="Compagnia" data-ia="true" data-rapida="true" data-compatibile="Mano M1">
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/pacchetto-date-me.jpg" width="712" height="400" alt="Braccio robotico che versa il vino durante una cena a lume di candela" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Date-Me</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Prepara la cena romantica, versa da bere e ti porge i fiori. Impara i gesti che ti piacciono.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="font-display text-[24px] leading-none font-bold">€ 720</p>
+                    <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
+                  </div>
+                  <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
+                </div>
+              </article>
+            </li>
+            <li data-card data-nome="Kiss-Training" data-prezzo="650" data-parte="Bocca" data-funzione="Compagnia" data-ia="true" data-rapida="true" data-compatibile="Bocca L1">
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/pacchetto-kiss-training.jpg" width="712" height="400" alt="Bocca robotica in ceramica su una base, accanto a un tablet con i comandi di ritmo e pressione" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Kiss-Training</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Labbra in ceramica che simulano ritmo e pressione, guidandoti con micro-vibrazioni.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="font-display text-[24px] leading-none font-bold">€ 650</p>
+                    <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
+                  </div>
+                  <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
+                </div>
+              </article>
+            </li>
+            <li data-card data-nome="Text-Me" data-prezzo="550" data-parte="Bocca" data-funzione="" data-ia="true" data-rapida="true" data-compatibile="Bocca L1">
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/pacchetto-text-me.jpg" width="712" height="400" alt="Mani robotiche che scrivono un messaggio su un portatile" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Text-Me</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Scrive e invia messaggi al posto tuo: risponde ai più difficili e inventa scuse credibili.</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="font-display text-[24px] leading-none font-bold">€ 550</p>
+                    <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
+                  </div>
+                  <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
+                </div>
+              </article>
+            </li>
+            <li data-card data-nome="Puppy" data-prezzo="790" data-parte="Piedi" data-funzione="Compagnia" data-ia="true" data-rapida="true" data-compatibile="Piede P1">
+              <article class="soma-product-card h-full">
+                <img src="assets/img/catalogo/pacchetto-puppy.jpg" width="712" height="400" alt="Piede robotico che segue una donna mentre rientra a casa con la spesa" loading="lazy">
+                <div class="flex flex-1 flex-col px-[15px] pt-[25px] pb-[17px]">
+                  <h3 class="text-[16px] leading-[20px]">Puppy</h3>
+                  <p class="mt-[13px] text-[11px] leading-[14px] text-notte/80">Un piede robotico che ti segue ovunque, puoi dargli un nome e insegnargli a starti accanto. Attenzione: si affeziona facilmente!</p>
+                  <div class="mt-auto flex items-end justify-between pt-[30px]">
+                    <p class="font-display text-[24px] leading-none font-bold">€ 790</p>
                     <p class="pb-1 text-[9px] text-notte/70">Pacchetto IA</p>
                   </div>
                   <a href="#" class="soma-btn-sm soma-btn-sm-outline mt-[25px] w-full">Scopri il pacchetto</a>
@@ -410,12 +477,14 @@
             </li>
           </ul>
 
-          <nav class="mt-[25px] flex justify-center gap-2" aria-label="Pagine dei pacchetti IA">
-            <a class="soma-page" aria-disabled="true" aria-label="Pagina precedente">‹</a>
-            <a href="#" class="soma-page" aria-current="page">1</a>
-            <a href="#" class="soma-page">2</a>
-            <a href="#" class="soma-page" aria-label="Pagina successiva">›</a>
-          </nav>
+          <!-- Nessun risultato: compare quando i filtri non lasciano card visibili -->
+          <div class="rounded-[12px] border border-ghiaccio bg-white/75 px-6 py-10 text-center" data-empty hidden>
+            <p class="font-display text-[16px] font-bold">Nessun prodotto corrisponde ai filtri scelti.</p>
+            <button type="button" class="soma-btn-sm soma-btn-sm-outline mt-4" data-filters-reset>Azzera i filtri</button>
+          </div>
+
+          <!-- Paginazione: 6 pacchetti per pagina, i numeri li crea js/catalogo.js in base ai pacchetti visibili -->
+          <nav class="mt-[25px] flex justify-center gap-2" aria-label="Pagine dei pacchetti IA" data-pagination data-per-page="6"></nav>
         </section>
       </div>
     </div>
