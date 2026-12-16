@@ -78,6 +78,14 @@
     backdrop-filter: blur(9px);
   }
 
+  /* Header: voce della pagina in cui sei, sottolineata (la classe la mette js/menu.js) */
+  .soma-nav-attiva {
+    color: var(--color-notte);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 6px;
+  }
+
   /* Pulsante primario: si appoggia a .btn .btn-primary di DaisyUI */
   .soma-btn {
     height: 54px;
