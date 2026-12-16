@@ -350,12 +350,36 @@
     background-color: #fff;
     font-size: 12px;
     white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
   }
   .soma-pill[aria-pressed="true"],
   .soma-pill[aria-selected="true"] {
     background-color: var(--color-notte);
     border-color: var(--color-notte);
     color: var(--color-porcellana);
+  }
+
+  /* Hover di pillole e caselle dei filtri: si capisce che sono cliccabili.
+     Non scelti: fondo ghiaccio e bordo notte. Scelti: notte più scuro. */
+  .soma-pill:hover,
+  .soma-filter-box:hover {
+    background-color: var(--color-ghiaccio);
+    border-color: var(--color-notte);
+  }
+  .soma-pill[aria-pressed="true"]:hover,
+  .soma-pill[aria-selected="true"]:hover,
+  .soma-filter-box[aria-pressed="true"]:hover {
+    background-color: #0e2a54;
+    border-color: #0e2a54;
+  }
+  /* "Pacchetti pronti" non è ancora attivo: nessun hover */
+  .soma-pill[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  .soma-pill[aria-disabled="true"]:hover {
+    background-color: #fff;
+    border-color: var(--color-cielo);
   }
 
   /* Casella "Parte del corpo": nome a sinistra, quantità a destra */
@@ -369,6 +393,8 @@
     border-radius: 6px;
     background-color: #fff;
     font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
   }
   .soma-filter-box[aria-pressed="true"] {
     background-color: var(--color-notte);
@@ -411,6 +437,12 @@
   .soma-switch:checked::after {
     transform: translateX(14px);
   }
+  .soma-switch:hover {
+    border-color: var(--color-notte);
+  }
+  .soma-switch:checked:hover {
+    background-color: #0e2a54;
+  }
 
   /* Cursore del prezzo a due maniglie: due input range sovrapposti */
   .soma-range {
@@ -440,6 +472,13 @@
     background-color: var(--color-notte);
     cursor: pointer;
     pointer-events: auto;
+    transition: transform 0.15s;
+  }
+  .soma-range input::-webkit-slider-thumb:hover {
+    transform: scale(1.25);
+  }
+  .soma-range input::-moz-range-thumb:hover {
+    transform: scale(1.25);
   }
   .soma-range input::-moz-range-thumb {
     width: 14px;

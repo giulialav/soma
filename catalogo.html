@@ -118,7 +118,7 @@
       <aside id="filtri" class="hidden px-[3px] lg:block" aria-labelledby="filtri-titolo">
         <div class="flex items-center justify-between">
           <h2 id="filtri-titolo" class="text-[16px]">Filtri</h2>
-          <button type="button" class="text-[11px] text-notte/80 underline underline-offset-2" data-filters-reset>Azzera tutto</button>
+          <button type="button" class="cursor-pointer text-[11px] text-notte/80 underline underline-offset-2 transition-colors hover:text-notte hover:decoration-2" data-filters-reset>Azzera tutto</button>
         </div>
 
         <!-- Filtri attivi: generati da js/catalogo.js in base alle scelte -->
@@ -128,7 +128,7 @@
         <section class="mt-6 border-t border-ghiaccio pt-7" aria-labelledby="f-corpo">
           <div class="flex items-center justify-between">
             <h3 id="f-corpo" class="text-[12px]">Parte del corpo</h3>
-            <button type="button" class="text-[13px] leading-none" aria-expanded="true" aria-controls="f-corpo-lista" aria-label="Nascondi Parte del corpo" data-collapse>–</button>
+            <button type="button" class="-m-1 flex size-[22px] cursor-pointer items-center justify-center rounded-[4px] text-[13px] leading-none transition-colors hover:bg-ghiaccio" aria-expanded="true" aria-controls="f-corpo-lista" aria-label="Nascondi Parte del corpo" data-collapse>–</button>
           </div>
           <div id="f-corpo-lista" class="mt-4 grid grid-cols-2 gap-x-[11px] gap-y-[9px]">
             <button type="button" class="soma-filter-box" aria-pressed="false" data-filter="Mani" data-gruppo="parte"><span>Mani</span><span data-count>6</span></button>
@@ -144,7 +144,7 @@
         <section class="mt-6 border-t border-ghiaccio pt-7" aria-labelledby="f-funzione">
           <div class="flex items-center justify-between">
             <h3 id="f-funzione" class="text-[12px]">Funzione</h3>
-            <button type="button" class="text-[13px] leading-none" aria-expanded="true" aria-controls="f-funzione-lista" aria-label="Nascondi Funzione" data-collapse>–</button>
+            <button type="button" class="-m-1 flex size-[22px] cursor-pointer items-center justify-center rounded-[4px] text-[13px] leading-none transition-colors hover:bg-ghiaccio" aria-expanded="true" aria-controls="f-funzione-lista" aria-label="Nascondi Funzione" data-collapse>–</button>
           </div>
           <div id="f-funzione-lista" class="mt-4 flex flex-wrap gap-x-[6px] gap-y-[10px]">
             <button type="button" class="soma-pill" aria-pressed="false" data-filter="Cucina" data-gruppo="funzione">Cucina</button>
@@ -158,7 +158,7 @@
         <section class="mt-6 border-t border-ghiaccio pt-7" aria-labelledby="f-prezzo">
           <div class="flex items-center justify-between">
             <h3 id="f-prezzo" class="text-[12px]">Prezzo</h3>
-            <button type="button" class="text-[13px] leading-none" aria-expanded="true" aria-controls="f-prezzo-lista" aria-label="Nascondi Prezzo" data-collapse>–</button>
+            <button type="button" class="-m-1 flex size-[22px] cursor-pointer items-center justify-center rounded-[4px] text-[13px] leading-none transition-colors hover:bg-ghiaccio" aria-expanded="true" aria-controls="f-prezzo-lista" aria-label="Nascondi Prezzo" data-collapse>–</button>
           </div>
           <div id="f-prezzo-lista" class="mt-5">
             <div class="soma-range" data-price-range>
